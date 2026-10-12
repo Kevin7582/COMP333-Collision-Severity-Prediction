@@ -1,0 +1,7 @@
+pandas
+requests
+duckdb
+pyarrow
+shapely
+geopandas
+jupyterlab

@@ -1,0 +1,182 @@
+"""Offline regression checks for the extracted notebook workflow."""
+
+import json
+from io import BytesIO
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from unittest.mock import Mock
+
+import duckdb
+import pandas as pd
+from shapely.geometry import box, mapping
+
+from collision_severity.data.collisions import download_collisions
+from collision_severity.data.roadways import download_roadways
+from collision_severity.data.weather import (
+    discover_nyc_stations,
+    download_station_weather,
+    open_weather_dataset,
+)
+from collision_severity.processing import iter_weather_batches
+
+
+def response(*, payload=None, text="", content=b"", status=200):
+    result = Mock(status_code=status, text=text, content=content)
+    result.json.return_value = payload
+    return result
+
+
+class DataWorkflowTests(unittest.TestCase):
+    def test_collision_pagination_caps_requests_and_preserves_order(self):
+        client = Mock()
+        client.get.side_effect = [
+            response(payload=[{"total": "60000"}]),
+            response(text="collision_id\n1\n2\n"),
+            response(text="collision_id\n3\n"),
+        ]
+        result = download_collisions(max_rows=50_001, session=client)
+        self.assertEqual(result.collision_id.tolist(), [1, 2, 3])
+        calls = client.get.call_args_list
+        self.assertEqual(calls[1].kwargs["params"]["$limit"], 50_000)
+        self.assertEqual(calls[2].kwargs["params"]["$limit"], 1)
+        self.assertEqual(calls[2].kwargs["params"]["$offset"], 50_000)
+        self.assertEqual(calls[2].kwargs["params"]["$order"], "collision_id")
+
+    def test_no_collisions_returns_empty_frame(self):
+        client = Mock()
+        client.get.return_value = response(payload=[{"total": "0"}])
+        self.assertTrue(download_collisions(session=client).empty)
+        self.assertEqual(client.get.call_count, 1)
+
+    def test_station_discovery_filters_state_country_and_borough(self):
+        client = Mock()
+        station_csv = (
+            "US001,40.5,-74,1,NY,Inside\n"
+            "US002,40.5,-75,1,NY,Outside\n"
+            "US003,40.5,-74,1,NJ,Wrong state\n"
+            "CA001,40.5,-74,1,NY,Wrong country\n"
+            "US004,invalid,-74,1,NY,Invalid coordinates\n"
+        )
+        client.get.side_effect = [
+            response(content=station_csv.encode()),
+            response(payload={"features": [{
+                "geometry": mapping(box(-74.2, 40.4, -73.8, 40.6)),
+                "properties": {"boroname": "Test borough"},
+            }]}),
+        ]
+        stations = discover_nyc_stations(session=client)
+        self.assertEqual(stations.station_id.tolist(), ["US001"])
+        self.assertEqual(stations.borough.tolist(), ["Test borough"])
+
+    def test_weather_date_filter_cache_and_lazy_processing(self):
+        stations = pd.DataFrame([{
+            "station_id": "US001", "name": "Sample", "borough": "Manhattan"
+        }])
+        observations = pd.DataFrame({
+            "DATE": ["2024-01-01", "2024-01-02", "2024-01-02", "2024-01-03"],
+            "value": [0, 1, 1, 2],
+        })
+        buffer = BytesIO()
+        observations.to_parquet(buffer, index=False)
+        client = Mock()
+        client.get.return_value = response(content=buffer.getvalue())
+        with TemporaryDirectory() as directory:
+            result = download_station_weather(
+                stations, directory, "2024-01-02", "2024-01-03", session=client
+            )
+            self.assertEqual(result.errors, [])
+            self.assertEqual(len(result.files), 1)
+            saved = pd.read_parquet(result.files[0])
+            self.assertEqual(len(saved), 2)
+            self.assertEqual(saved.station_name.tolist(), ["Sample", "Sample"])
+            download_station_weather(
+                stations, directory, "2024-01-02", "2024-01-03", session=client
+            )
+            self.assertEqual(client.get.call_count, 1)
+            with duckdb.connect() as connection:
+                weather = open_weather_dataset(result.files, connection)
+                batches = list(iter_weather_batches(weather))
+                self.assertEqual(sum(len(batch) for batch in batches), 1)
+
+    def test_weather_missing_years_and_failures_are_reported(self):
+        stations = pd.DataFrame([{
+            "station_id": "US001", "name": "Sample", "borough": "Manhattan"
+        }])
+        failure = response(status=500)
+        failure.raise_for_status.side_effect = RuntimeError("server failure")
+        client = Mock()
+        client.get.side_effect = [response(status=404), failure]
+        with TemporaryDirectory() as directory:
+            result = download_station_weather(
+                stations, directory, "2023-01-01", "2025-01-01", session=client
+            )
+        self.assertEqual(result.files, [])
+        self.assertEqual(result.errors, [("US001", 2024, "server failure")])
+
+    def test_roadway_id_batches_and_geometry(self):
+        feature = {
+            "type": "Feature",
+            "geometry": {"type": "LineString", "coordinates": [[-74, 40], [-73, 41]]},
+            "properties": {"OBJECTID": 1},
+        }
+        client = Mock()
+        client.get.return_value = response(payload={
+            "objectIdFieldName": "OBJECTID", "objectIds": [3, 1, 2]
+        })
+        features = [
+            {**feature, "properties": {"OBJECTID": i}} for i in (1, 2, 3)
+        ]
+        client.post.side_effect = [
+            response(payload={"features": features[:2]}),
+            response(payload={"features": features[2:]}),
+        ]
+        roads = download_roadways(session=client, batch_size=2)
+        self.assertEqual(roads.OBJECTID.tolist(), [1, 2, 3])
+        self.assertEqual(roads.crs.to_epsg(), 4326)
+        self.assertEqual(client.post.call_args_list[1].kwargs["data"]["objectIds"], "3")
+
+    def test_roadway_partial_batch_cannot_succeed_silently(self):
+        client = Mock()
+        client.get.return_value = response(payload={"objectIds": [1, 2]})
+        client.post.return_value = response(payload={"features": [{
+            "properties": {"OBJECTID": 1}, "geometry": None
+        }]})
+        with self.assertRaisesRegex(RuntimeError, "Incomplete roadway batch"):
+            download_roadways(session=client)
+
+    def test_roadway_transfer_limit_splits_batch(self):
+        client = Mock()
+        client.get.return_value = response(payload={"objectIds": [1, 2]})
+        features = [{"properties": {"OBJECTID": i}, "geometry": None} for i in (1, 2)]
+        client.post.side_effect = [
+            response(payload={"features": features[:1], "exceededTransferLimit": True}),
+            response(payload={"features": features[:1]}),
+            response(payload={"features": features[1:]}),
+        ]
+        self.assertEqual(len(download_roadways(session=client)), 2)
+
+    def test_no_roadway_matches_returns_empty_geodataframe(self):
+        client = Mock()
+        client.get.return_value = response(payload={"objectIds": None})
+        roads = download_roadways(session=client)
+        self.assertTrue(roads.empty)
+        self.assertEqual(roads.crs.to_epsg(), 4326)
+        client.post.assert_not_called()
+
+    def test_roadway_service_errors_are_not_silently_empty(self):
+        client = Mock()
+        client.get.return_value = response(payload={"error": {"message": "Invalid query"}})
+        with self.assertRaises(RuntimeError):
+            download_roadways(session=client)
+
+    def test_notebook_cells_are_valid_python_without_install_magics(self):
+        path = Path(__file__).resolve().parents[1] / "COMP_333_Project_phase_1.ipynb"
+        notebook = json.loads(path.read_text(encoding="utf-8"))
+        for index, cell in enumerate(notebook["cells"]):
+            if cell["cell_type"] == "code":
+                compile("".join(cell["source"]), f"notebook cell {index}", "exec")
+
+
+if __name__ == "__main__":
+    unittest.main()

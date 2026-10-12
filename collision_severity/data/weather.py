@@ -1,0 +1,131 @@
+"""Discover NYC weather stations and cache their date-filtered observations."""
+
+from dataclasses import dataclass
+from io import BytesIO
+from pathlib import Path
+
+import pandas as pd
+import requests
+from shapely.geometry import Point, shape
+
+from collision_severity import config
+
+
+@dataclass
+class WeatherDownloadResult:
+    """Keep download diagnostics separate from the observation dataset."""
+
+    files: list[Path]
+    errors: list[tuple[str, int, str]]
+
+
+def load_central_park_weather(url=config.CENTRAL_PARK_WEATHER_URL):
+    """Load the notebook's single-station 2024 sample."""
+    return pd.read_csv(url)
+
+
+def find_borough(longitude, latitude, boroughs):
+    """Return the borough covering a station, including boundary points."""
+    point = Point(longitude, latitude)
+    for polygon, name in boroughs:
+        if polygon.covers(point):
+            return name
+    return None
+
+
+def discover_nyc_stations(*, session=None):
+    """Find New York weather stations inside the five borough boundaries."""
+    client = session if session is not None else requests
+    response = client.get(config.STATIONS_URL, timeout=120)
+    response.raise_for_status()
+    stations = pd.read_csv(BytesIO(response.content), header=None, low_memory=False)
+    stations = stations.iloc[:, :6].copy()
+    stations.columns = [
+        "station_id", "latitude", "longitude", "elevation", "state", "name"
+    ]
+    for column in ("latitude", "longitude"):
+        stations[column] = pd.to_numeric(stations[column], errors="coerce")
+    stations = stations.loc[
+        stations["station_id"].astype(str).str.startswith("US")
+        & stations["state"].eq("NY")
+        & stations["latitude"].notna()
+        & stations["longitude"].notna()
+    ].copy()
+
+    response = client.get(config.BOROUGHS_URL, params={"$limit": 5}, timeout=120)
+    response.raise_for_status()
+    boroughs = [
+        (shape(feature["geometry"]), feature["properties"]["boroname"])
+        for feature in response.json()["features"]
+    ]
+    stations["borough"] = [
+        find_borough(row.longitude, row.latitude, boroughs)
+        for row in stations.itertuples(index=False)
+    ]
+    return stations.dropna(subset=["borough"]).copy()
+
+
+def download_station_weather(
+    stations,
+    output_dir=config.WEATHER_OUTPUT_DIR,
+    start_date=config.WEATHER_START,
+    end_date=config.WEATHER_END,
+    *,
+    session=None,
+):
+    """Cache station-year Parquet files for [start_date, end_date).
+
+    Existing files are reused. Use a different output directory when changing
+    the date range so previously filtered files are not reused for a new range.
+    Missing station-years (404) are skipped; other failures are returned to the
+    caller so a notebook can report them and retry on its next run.
+    """
+    start = pd.Timestamp(start_date)
+    end = pd.Timestamp(end_date)
+    start = start.tz_localize("UTC") if start.tzinfo is None else start.tz_convert("UTC")
+    end = end.tz_localize("UTC") if end.tzinfo is None else end.tz_convert("UTC")
+    if start >= end:
+        raise ValueError("start_date must precede end_date")
+    client = session if session is not None else requests
+    output_dir = Path(output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    files, errors = [], []
+    last_year = (end - pd.Timedelta(nanoseconds=1)).year
+    for station in stations.itertuples(index=False):
+        for year in range(start.year, last_year + 1):
+            filename = f"GHCNh_{station.station_id}_{year}.parquet"
+            output_file = output_dir / filename
+            if output_file.exists():
+                files.append(output_file)
+                continue
+            url = f"{config.WEATHER_BASE_URL}/{year}/parquet/{filename}"
+            try:
+                response = client.get(url, timeout=120)
+                if response.status_code == 404:
+                    continue
+                response.raise_for_status()
+                chunk = pd.read_parquet(BytesIO(response.content))
+                dates = pd.to_datetime(chunk["DATE"], errors="coerce", utc=True)
+                chunk = chunk.loc[(dates >= start) & (dates < end)].copy()
+                if chunk.empty:
+                    continue
+                chunk["station_id"] = station.station_id
+                chunk["station_name"] = station.name
+                chunk["borough"] = station.borough
+                chunk.to_parquet(output_file, index=False)
+                files.append(output_file)
+                print(f"{year} | {station.name} | {len(chunk):,} observations")
+            except Exception as error:
+                errors.append((station.station_id, year, str(error)))
+                print(f"ERROR: {station.station_id}, {year}: {error}")
+    return WeatherDownloadResult(files, errors)
+
+
+def open_weather_dataset(files, connection):
+    """Read cached files lazily using a caller-owned DuckDB connection.
+
+    Keep the connection open while inspecting the returned relation.
+    """
+    if not files:
+        raise ValueError("No weather files are available")
+    return connection.read_parquet([str(path) for path in files], union_by_name=True)
