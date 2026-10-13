@@ -5,7 +5,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-from collision_severity import config
+from crashes_severity import config
 
 
 def download_roadways(*, session=None, batch_size=500):

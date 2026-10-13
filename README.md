@@ -1,15 +1,15 @@
-# COMP333 Collision Severity Prediction
+# COMP333 Crash Severity Prediction
 
-Phase-one data acquisition and exploration for collision severity research.
+Phase-one data acquisition and exploration for crash severity research.
 
 ## Structure
 
 ```text
 COMP_333_Project_phase_1.ipynb    Run the workflow and inspect datasets
-collision_severity/
+crashes_severity/
     config.py                   URLs, date ranges, limits, and storage defaults
     data/
-        collisions.py           Paginated NYC collision downloads
+        crashes.py              Paginated NYC crash downloads
         weather.py              Station discovery, weather caching, lazy reads
         roadways.py              Verified NYC roadway downloads by record ID
     processing.py               Batch-level weather transformations
@@ -38,8 +38,8 @@ internet access and may take several minutes. For Colab, clone the repository,
 change the working directory to its root, then install `requirements.txt` before
 running the notebook.
 
-Defaults preserve the notebook's collision limit of 50,000 and original date
-ranges. Collision and weather ranges differ; align them explicitly before a
+Defaults preserve the notebook's crash limit of 50,000 and original date
+ranges. Crash and weather ranges differ; align them explicitly before a
 future join. Weather uses an exclusive end date. Cached weather now lives under
 `data/raw/nyc_weather/` rather than the Colab-specific `/content/nyc_weather`.
 Use a separate cache directory when changing dates because saved files have
@@ -66,3 +66,7 @@ python -m unittest discover -s tests -v
 
 These checks use mocked HTTP responses and temporary Parquet files; they do not
 download the full datasets.
+
+Crash downloads expose the record identifier as `crash_id`. The source API's
+required `collision_id` field name is used only for querying and reading the
+response, then renamed for use throughout the project.

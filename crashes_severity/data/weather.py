@@ -8,7 +8,7 @@ import pandas as pd
 import requests
 from shapely.geometry import Point, shape
 
-from collision_severity import config
+from crashes_severity import config
 
 
 @dataclass
@@ -17,11 +17,6 @@ class WeatherDownloadResult:
 
     files: list[Path]
     errors: list[tuple[str, int, str]]
-
-
-def load_central_park_weather(url=config.CENTRAL_PARK_WEATHER_URL):
-    """Load the notebook's single-station 2024 sample."""
-    return pd.read_csv(url)
 
 
 def find_borough(longitude, latitude, boroughs):

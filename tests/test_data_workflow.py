@@ -11,14 +11,14 @@ import duckdb
 import pandas as pd
 from shapely.geometry import box, mapping
 
-from collision_severity.data.collisions import download_collisions
-from collision_severity.data.roadways import download_roadways
-from collision_severity.data.weather import (
+from crashes_severity.data.crashes import download_crashes
+from crashes_severity.data.roadways import download_roadways
+from crashes_severity.data.weather import (
     discover_nyc_stations,
     download_station_weather,
     open_weather_dataset,
 )
-from collision_severity.processing import iter_weather_batches
+from crashes_severity.processing import iter_weather_batches
 
 
 def response(*, payload=None, text="", content=b"", status=200):
@@ -28,25 +28,26 @@ def response(*, payload=None, text="", content=b"", status=200):
 
 
 class DataWorkflowTests(unittest.TestCase):
-    def test_collision_pagination_caps_requests_and_preserves_order(self):
+    def test_crashes_pagination_caps_requests_and_preserves_order(self):
         client = Mock()
         client.get.side_effect = [
             response(payload=[{"total": "60000"}]),
             response(text="collision_id\n1\n2\n"),
             response(text="collision_id\n3\n"),
         ]
-        result = download_collisions(max_rows=50_001, session=client)
-        self.assertEqual(result.collision_id.tolist(), [1, 2, 3])
+        result = download_crashes(max_rows=50_001, session=client)
+        self.assertEqual(result.crash_id.tolist(), [1, 2, 3])
+        self.assertNotIn("collision_id", result.columns)
         calls = client.get.call_args_list
         self.assertEqual(calls[1].kwargs["params"]["$limit"], 50_000)
         self.assertEqual(calls[2].kwargs["params"]["$limit"], 1)
         self.assertEqual(calls[2].kwargs["params"]["$offset"], 50_000)
         self.assertEqual(calls[2].kwargs["params"]["$order"], "collision_id")
 
-    def test_no_collisions_returns_empty_frame(self):
+    def test_no_crashes_returns_empty_frame(self):
         client = Mock()
         client.get.return_value = response(payload=[{"total": "0"}])
-        self.assertTrue(download_collisions(session=client).empty)
+        self.assertTrue(download_crashes(session=client).empty)
         self.assertEqual(client.get.call_count, 1)
 
     def test_station_discovery_filters_state_country_and_borough(self):
