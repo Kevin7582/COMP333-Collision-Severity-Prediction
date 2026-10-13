@@ -8,15 +8,18 @@ Phase-one data acquisition and exploration for crash severity research.
 COMP_333_Project_phase_1.ipynb    Run the workflow and inspect datasets
 crashes_severity/
     config.py                   URLs, date ranges, limits, and storage defaults
-    data/
-        crashes.py              Paginated NYC crash downloads
+    downloads/
+        crashes.py              Crash downloads, Parquet caching, lazy reads
         weather.py              Station discovery, weather caching, lazy reads
-        roadways.py              Verified NYC roadway downloads by record ID
+        roadways.py              Verified downloads, GeoParquet caching, lazy reads
     processing.py               Batch-level weather transformations
 tests/                          Offline regression checks
-data/raw/nyc_weather/           Generated weather cache (ignored by Git)
+data/raw/                       Generated dataset caches (ignored by Git)
 requirements.txt                Runtime and notebook dependencies
 ```
+
+`crashes_severity/downloads/` contains Python code that retrieves and caches
+datasets. The top-level `data/` folder contains the downloaded files themselves.
 
 The notebook owns execution order, timing, and display. Modules expose reusable
 functions and do not download data on import. Training and evaluation can be
@@ -50,6 +53,34 @@ Weather processing removes duplicates within each batch, matching the original
 notebook. It does not deduplicate across batches or retain the entire dataset in
 memory. Keep the DuckDB connection open while using its weather relation; the
 notebook closes it at the end.
+
+Crashes and roadways are also saved locally and read through DuckDB:
+
+| Dataset | Local folder | Notebook variable |
+| --- | --- | --- |
+| Crashes | `data/raw/crashes/` | `crashes` |
+| Weather | `data/raw/nyc_weather/` | `weather` |
+| Roadways | `data/raw/roadways/` | `roads` |
+
+The notebook calls `cache_crashes()` and `cache_roadways()`, which download on
+the first run and reuse local files on later runs. Cache filenames include a
+short identifier derived from the download settings, so different crash dates
+or limits and different roadway selections do not reuse the wrong file. Pass
+`refresh=True` to either cache function to fetch updated source data.
+
+The original `download_crashes()` and `download_roadways()` functions still
+return Pandas and GeoPandas frames. Initial downloads still use those functions
+and hold the downloaded dataset in memory before saving. Subsequent exploration
+reads the saved files lazily through DuckDB. The notebook's `crashes` and `roads`
+variables are now DuckDB relations: use `.limit(5).df()` for a small preview,
+`.columns` for column names, and `.filter(...)` to select rows. Calling `.df()`
+without a limit loads the full selected result into memory.
+
+Roadways are saved as GeoParquet, preserving geometry and EPSG:4326 metadata.
+For maps or spatial operations with GeoPandas, use
+`geopandas.read_parquet(roads_file)` to load the cached roads as a GeoDataFrame.
+Keep the notebook's shared DuckDB connection open while using any relation;
+the final cell closes it.
 
 Roadway downloads first query every matching record ID, then retrieve those
 records in batches. Progress shows downloaded versus expected records. Every

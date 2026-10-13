@@ -11,9 +11,9 @@ import duckdb
 import pandas as pd
 from shapely.geometry import box, mapping
 
-from crashes_severity.data.crashes import download_crashes
-from crashes_severity.data.roadways import download_roadways
-from crashes_severity.data.weather import (
+from crashes_severity.downloads.crashes import download_crashes
+from crashes_severity.downloads.roadways import download_roadways
+from crashes_severity.downloads.weather import (
     discover_nyc_stations,
     download_station_weather,
     open_weather_dataset,

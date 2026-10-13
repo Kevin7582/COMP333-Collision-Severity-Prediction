@@ -1,5 +1,10 @@
 """Download the NYC roadway inventory from its ArcGIS endpoint."""
 
+from hashlib import sha256
+import json
+from pathlib import Path
+from tempfile import NamedTemporaryFile
+
 import geopandas as gpd
 import requests
 from requests.adapters import HTTPAdapter
@@ -93,3 +98,40 @@ def _download_roadways(client, batch_size):
     roads = gpd.GeoDataFrame.from_features(all_features, crs="EPSG:4326")
     print(f"Complete: verified all {len(roads):,} roadways")
     return roads
+
+
+def cache_roadways(output_dir=config.ROADWAYS_OUTPUT_DIR, *, refresh=False, session=None):
+    """Download verified roads once and preserve their geometry in GeoParquet.
+
+    Changing the URL, bounding box, or fields creates a separate cache file.
+    Set refresh to True to download the same selection again. Failed downloads
+    never replace an existing cache with partial results.
+    """
+    query = json.dumps([config.ROADWAYS_URL, config.NYC_BOUNDING_BOX, config.ROADWAY_FIELDS])
+    key = sha256(query.encode()).hexdigest()[:16]
+    output_dir = Path(output_dir)
+    output_file = output_dir / f"roadways_{key}.parquet"
+    if output_file.exists() and not refresh:
+        print(f"Using cached roadways: {output_file}")
+        return output_file
+
+    roads = download_roadways(session=session)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    with NamedTemporaryFile(dir=output_dir, suffix=".tmp", delete=False) as temp:
+        temporary_file = Path(temp.name)
+    try:
+        roads.to_parquet(temporary_file, index=False)
+        temporary_file.replace(output_file)
+    finally:
+        temporary_file.unlink(missing_ok=True)
+    print(f"Roadways saved: {output_file}")
+    return output_file
+
+
+def open_roadways_dataset(file, connection):
+    """Read cached roads lazily using the caller's DuckDB connection.
+
+    For GeoPandas operations, use geopandas.read_parquet(file) to restore the
+    GeoDataFrame, including geometry and its coordinate reference system.
+    """
+    return connection.read_parquet(str(file))

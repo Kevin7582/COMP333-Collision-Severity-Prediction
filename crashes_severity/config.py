@@ -6,6 +6,7 @@ CRASHES_URL = "https://data.cityofnewyork.us/resource/h9gi-nx95.csv"
 CRASHES_START = "2001-01-01T00:00:00"
 CRASHES_END = "2024-12-31T23:59:59"
 CRASHES_LIMIT = 50_000
+CRASHES_OUTPUT_DIR = Path("data/raw/crashes")
 
 STATIONS_URL = (
     "https://www.ncei.noaa.gov/oa/"
@@ -28,6 +29,7 @@ ROADWAYS_URL = (
     "https://gisportaldev.dot.ny.gov/server/rest/services/"
     "Roadways/Roadways/MapServer/3/query"
 )
+ROADWAYS_OUTPUT_DIR = Path("data/raw/roadways")
 NYC_BOUNDING_BOX = "-74.30,40.45,-73.65,40.95"
 ROADWAY_FIELDS = (
     "OBJECTID,SEGMENT_NAME,POSTED_SPEED_LIMIT,NUM_LANES,AADT,FUNC_CLASS,ONEWAY"
