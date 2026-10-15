@@ -135,6 +135,11 @@ class DataWorkflowTests(unittest.TestCase):
         roads = download_roadways(session=client, batch_size=2)
         self.assertEqual(roads.OBJECTID.tolist(), [1, 2, 3])
         self.assertEqual(roads.crs.to_epsg(), 4326)
+        self.assertEqual(
+            client.get.call_args.args[0],
+            "https://gis.dot.ny.gov/hostingny/rest/services/Roadways/RoadwayDataViewer/FeatureServer/6/query",
+        )
+        self.assertEqual(client.post.call_args.kwargs["data"]["outFields"], "*")
         self.assertEqual(client.post.call_args_list[1].kwargs["data"]["objectIds"], "3")
 
     def test_roadway_partial_batch_cannot_succeed_silently(self):

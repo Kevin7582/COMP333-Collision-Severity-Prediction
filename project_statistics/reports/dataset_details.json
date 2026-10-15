@@ -1,0 +1,3187 @@
+{
+  "generated_at_utc": "2026-10-15T20:23:57.895986+00:00",
+  "data_root": "C:\\Users\\kevin\\Documents\\University\\COMP 333\\COMP333-Collision-Severity-Prediction\\data\\raw",
+  "definitions": {
+    "tables": "One logical table per folder containing Parquet files; no persistent SQL tables are counted.",
+    "rows": "Sum of stored Parquet rows, including any duplicates or overlapping cache versions.",
+    "columns": "Union of exact Parquet field names per dataset; TOTAL sums dataset column counts, not globally unique names.",
+    "size_mb": "All local file sizes in decimal MB (1 MB = 1,000,000 bytes); compressed on-disk size, not RAM usage.",
+    "uncompressed_parquet_mb": "Sum of Parquet column-chunk uncompressed sizes from footer metadata, in decimal MB. Excludes file footer/other file overhead and non-Parquet files. Parquet encodings (e.g. dictionaries) remain; this is not raw CSV size or in-memory DataFrame size. No data is decompressed.",
+    "other_files": "Non-Parquet files contribute only to file counts and size."
+  },
+  "datasets": [
+    {
+      "dataset": "crashes",
+      "files": 1,
+      "parquet_files": 1,
+      "tables": 1,
+      "rows": 50000,
+      "columns": 29,
+      "size_bytes": 1038777,
+      "size_mb": 1.038777,
+      "uncompressed_parquet_bytes": 1356002,
+      "uncompressed_parquet_mb": 1.356002,
+      "column_details": [
+        {
+          "name": "crash_date",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "crash_time",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "borough",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "zip_code",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "latitude",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "longitude",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "location",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "on_street_name",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "off_street_name",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "cross_street_name",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "number_of_persons_injured",
+          "types": [
+            "int64"
+          ]
+        },
+        {
+          "name": "number_of_persons_killed",
+          "types": [
+            "int64"
+          ]
+        },
+        {
+          "name": "number_of_pedestrians_injured",
+          "types": [
+            "int64"
+          ]
+        },
+        {
+          "name": "number_of_pedestrians_killed",
+          "types": [
+            "int64"
+          ]
+        },
+        {
+          "name": "number_of_cyclist_injured",
+          "types": [
+            "int64"
+          ]
+        },
+        {
+          "name": "number_of_cyclist_killed",
+          "types": [
+            "int64"
+          ]
+        },
+        {
+          "name": "number_of_motorist_injured",
+          "types": [
+            "int64"
+          ]
+        },
+        {
+          "name": "number_of_motorist_killed",
+          "types": [
+            "int64"
+          ]
+        },
+        {
+          "name": "contributing_factor_vehicle_1",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "contributing_factor_vehicle_2",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "contributing_factor_vehicle_3",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "contributing_factor_vehicle_4",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "contributing_factor_vehicle_5",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "crash_id",
+          "types": [
+            "int64"
+          ]
+        },
+        {
+          "name": "vehicle_type_code1",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "vehicle_type_code2",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "vehicle_type_code_3",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "vehicle_type_code_4",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "vehicle_type_code_5",
+          "types": [
+            "large_string"
+          ]
+        }
+      ],
+      "file_details": [
+        {
+          "path": "crashes/crashes_55b40b9fb7182e97.parquet",
+          "size_bytes": 1038777,
+          "rows": 50000,
+          "columns": 29,
+          "uncompressed_parquet_bytes": 1356002
+        }
+      ]
+    },
+    {
+      "dataset": "nyc_weather",
+      "files": 81,
+      "parquet_files": 81,
+      "tables": 1,
+      "rows": 951509,
+      "columns": 332,
+      "size_bytes": 74117877,
+      "size_mb": 74.117877,
+      "uncompressed_parquet_bytes": 137207452,
+      "uncompressed_parquet_mb": 137.207452,
+      "column_details": [
+        {
+          "name": "STATION",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Station_name",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "DATE",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Year",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Month",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Day",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Hour",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Minute",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "LATITUDE",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "LONGITUDE",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "ELEVATION",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "temperature",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "temperature_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "temperature_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "temperature_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "temperature_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "temperature_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "dew_point_temperature",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "dew_point_temperature_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "dew_point_temperature_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "dew_point_temperature_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "dew_point_temperature_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "dew_point_temperature_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "station_level_pressure",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "station_level_pressure_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "station_level_pressure_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "station_level_pressure_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "station_level_pressure_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "station_level_pressure_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sea_level_pressure",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "sea_level_pressure_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sea_level_pressure_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sea_level_pressure_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sea_level_pressure_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sea_level_pressure_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_direction",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_direction_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_direction_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_direction_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_direction_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_direction_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_speed",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "wind_speed_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_speed_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_speed_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_speed_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_speed_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_gust",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "wind_gust_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_gust_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_gust_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_gust_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wind_gust_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "precipitation_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "relative_humidity",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "relative_humidity_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "relative_humidity_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "relative_humidity_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "relative_humidity_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "relative_humidity_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wet_bulb_temperature",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "wet_bulb_temperature_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wet_bulb_temperature_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wet_bulb_temperature_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wet_bulb_temperature_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "wet_bulb_temperature_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW1",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW1_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW1_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW1_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW1_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW1_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW2",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW2_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW2_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW2_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW2_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW2_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW3",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW3_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW3_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW3_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW3_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_MW3_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU1",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU1_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU1_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU1_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU1_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU1_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU2",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU2_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU2_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU2_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU2_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU2_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU3",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU3_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU3_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU3_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU3_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AU3_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW1",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW1_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW1_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW1_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW1_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW1_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW2",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW2_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW2_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW2_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW2_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW2_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW3",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW3_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW3_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW3_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW3_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pres_wx_AW3_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "snow_depth",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "snow_depth_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "snow_depth_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "snow_depth_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "snow_depth_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "snow_depth_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "visibility",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "visibility_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "visibility_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "visibility_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "visibility_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "visibility_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "altimeter",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "altimeter_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "altimeter_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "altimeter_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "altimeter_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "altimeter_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pressure_3hr_change",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pressure_3hr_change_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pressure_3hr_change_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pressure_3hr_change_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pressure_3hr_change_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "pressure_3hr_change_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition_baseht",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition_baseht_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition_baseht_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition_baseht_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition_baseht_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_condition_baseht_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "ceiling_height",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "ceiling_height_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "ceiling_height_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "ceiling_height_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "ceiling_height_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "ceiling_height_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_1",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_1_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_1_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_1_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_1_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_1_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_2",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_2_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_2_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_2_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_2_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_2_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_3",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_3_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_3_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_3_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_3_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_3_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_4",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_4_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_4_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_4_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_4_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_4_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_1",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_1_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_1_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_1_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_1_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_1_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_2",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_2_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_2_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_2_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_2_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_2_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_3",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_3_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_3_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_3_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_3_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_3_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_4",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_4_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_4_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_4_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_4_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_layer_baseht_4_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_1",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_1_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_1_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_1_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_1_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_1_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_2",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_2_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_2_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_2_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_2_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_2_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_3",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_3_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_3_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_3_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_3_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_3_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_4",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_4_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_4_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_4_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_4_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_4_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_1",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_1_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_1_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_1_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_1_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_1_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_2",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_2_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_2_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_2_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_2_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_2_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_3",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_3_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_3_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_3_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_3_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_3_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_4",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_4_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_4_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_4_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_4_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "sky_cover_summation_baseht_4_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_5_minute",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "precipitation_5_minute_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_5_minute_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_5_minute_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_5_minute_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_5_minute_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_15_minute",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "precipitation_15_minute_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_15_minute_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_15_minute_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_15_minute_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_15_minute_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_3_hour",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "precipitation_3_hour_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_3_hour_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_3_hour_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_3_hour_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_3_hour_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_6_hour",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "precipitation_6_hour_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_6_hour_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_6_hour_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_6_hour_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_6_hour_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_9_hour",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "precipitation_9_hour_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_9_hour_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_9_hour_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_9_hour_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_9_hour_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_12_hour",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "precipitation_12_hour_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_12_hour_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_12_hour_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_12_hour_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_12_hour_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_15_hour",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "precipitation_15_hour_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_15_hour_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_15_hour_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_15_hour_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_15_hour_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_18_hour",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "precipitation_18_hour_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_18_hour_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_18_hour_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_18_hour_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_18_hour_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_21_hour",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "precipitation_21_hour_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_21_hour_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_21_hour_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_21_hour_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_21_hour_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_24_hour",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "precipitation_24_hour_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_24_hour_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_24_hour_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_24_hour_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "precipitation_24_hour_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "REM",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "REM_Measurement_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "REM_Quality_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "REM_Report_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "REM_Source_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "REM_Source_Station_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "station_id",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "station_name",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "borough",
+          "types": [
+            "large_string"
+          ]
+        }
+      ],
+      "file_details": [
+        {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2016.parquet",
+          "size_bytes": 690724,
+          "rows": 11484,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1447328
+        },
+        {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2017.parquet",
+          "size_bytes": 1751545,
+          "rows": 34456,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 4757606
+        },
+        {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2018.parquet",
+          "size_bytes": 1338762,
+          "rows": 27262,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 3534498
+        },
+        {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2019.parquet",
+          "size_bytes": 873654,
+          "rows": 10202,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1550500
+        },
+        {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2020.parquet",
+          "size_bytes": 865637,
+          "rows": 10493,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1558525
+        },
+        {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2021.parquet",
+          "size_bytes": 782971,
+          "rows": 9078,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1363490
+        },
+        {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2022.parquet",
+          "size_bytes": 683552,
+          "rows": 8187,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1185348
+        },
+        {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2023.parquet",
+          "size_bytes": 851435,
+          "rows": 10275,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1543819
+        },
+        {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2024.parquet",
+          "size_bytes": 871695,
+          "rows": 10611,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1631529
+        },
+        {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2025.parquet",
+          "size_bytes": 846077,
+          "rows": 10432,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1562714
+        },
+        {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2026.parquet",
+          "size_bytes": 500928,
+          "rows": 4563,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 668415
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2012.parquet",
+          "size_bytes": 354436,
+          "rows": 4365,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 512760
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2013.parquet",
+          "size_bytes": 468382,
+          "rows": 8673,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 882475
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2014.parquet",
+          "size_bytes": 454413,
+          "rows": 8687,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 854907
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2015.parquet",
+          "size_bytes": 444946,
+          "rows": 8388,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 823956
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2016.parquet",
+          "size_bytes": 456472,
+          "rows": 8657,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 849534
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2017.parquet",
+          "size_bytes": 445198,
+          "rows": 8354,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 822501
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2018.parquet",
+          "size_bytes": 453100,
+          "rows": 8655,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 850541
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2019.parquet",
+          "size_bytes": 453050,
+          "rows": 8624,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 848578
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2020.parquet",
+          "size_bytes": 455145,
+          "rows": 8676,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 849430
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2021.parquet",
+          "size_bytes": 432158,
+          "rows": 8048,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 789204
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2022.parquet",
+          "size_bytes": 452670,
+          "rows": 8589,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 843360
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2023.parquet",
+          "size_bytes": 455527,
+          "rows": 8608,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 845436
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2024.parquet",
+          "size_bytes": 458993,
+          "rows": 8692,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 855064
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2025.parquet",
+          "size_bytes": 455534,
+          "rows": 8579,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 846182
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2026.parquet",
+          "size_bytes": 271273,
+          "rows": 2019,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 214218
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BGNN4_2012.parquet",
+          "size_bytes": 381844,
+          "rows": 4401,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 524219
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BGNN4_2013.parquet",
+          "size_bytes": 541934,
+          "rows": 8486,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1022939
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BGNN4_2014.parquet",
+          "size_bytes": 484946,
+          "rows": 7422,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 891552
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BGNN4_2015.parquet",
+          "size_bytes": 444804,
+          "rows": 8313,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 816677
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BGNN4_2016.parquet",
+          "size_bytes": 458946,
+          "rows": 8644,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 847704
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BGNN4_2017.parquet",
+          "size_bytes": 456449,
+          "rows": 8684,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 854109
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BGNN4_2018.parquet",
+          "size_bytes": 455688,
+          "rows": 8661,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 851265
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BGNN4_2019.parquet",
+          "size_bytes": 454765,
+          "rows": 8559,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 843426
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BGNN4_2020.parquet",
+          "size_bytes": 456674,
+          "rows": 8675,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 849576
+        },
+        {
+          "path": "nyc_weather/GHCNh_USL000BGNN4_2021.parquet",
+          "size_bytes": 353310,
+          "rows": 5121,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 503766
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2012.parquet",
+          "size_bytes": 779810,
+          "rows": 6707,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1248275
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2013.parquet",
+          "size_bytes": 1341093,
+          "rows": 13292,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2432862
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2014.parquet",
+          "size_bytes": 1361588,
+          "rows": 13417,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2466919
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2015.parquet",
+          "size_bytes": 1307270,
+          "rows": 13287,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2397711
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2016.parquet",
+          "size_bytes": 1284898,
+          "rows": 13000,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2364422
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2017.parquet",
+          "size_bytes": 1359357,
+          "rows": 13672,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2482299
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2018.parquet",
+          "size_bytes": 1416492,
+          "rows": 13922,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2568766
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2019.parquet",
+          "size_bytes": 1394113,
+          "rows": 13718,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2518374
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2020.parquet",
+          "size_bytes": 1359025,
+          "rows": 13469,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2459829
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2021.parquet",
+          "size_bytes": 1318593,
+          "rows": 13209,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2402692
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2022.parquet",
+          "size_bytes": 1339948,
+          "rows": 13278,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2428171
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2023.parquet",
+          "size_bytes": 1334707,
+          "rows": 13274,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2430793
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2024.parquet",
+          "size_bytes": 1327765,
+          "rows": 13147,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2405785
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2025.parquet",
+          "size_bytes": 1266149,
+          "rows": 12861,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2275793
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00014732_2026.parquet",
+          "size_bytes": 1037125,
+          "rows": 33046,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2098893
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2012.parquet",
+          "size_bytes": 640250,
+          "rows": 5711,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 979633
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2013.parquet",
+          "size_bytes": 1045056,
+          "rows": 11080,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1891475
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2014.parquet",
+          "size_bytes": 1040923,
+          "rows": 11169,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1890523
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2015.parquet",
+          "size_bytes": 1003429,
+          "rows": 11010,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1836903
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2016.parquet",
+          "size_bytes": 983025,
+          "rows": 10661,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1784879
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2017.parquet",
+          "size_bytes": 1033850,
+          "rows": 11262,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1892640
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2018.parquet",
+          "size_bytes": 1089467,
+          "rows": 12020,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2037467
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2019.parquet",
+          "size_bytes": 1077783,
+          "rows": 11642,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1981266
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2020.parquet",
+          "size_bytes": 1047448,
+          "rows": 11192,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1908291
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2021.parquet",
+          "size_bytes": 1040254,
+          "rows": 11271,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1906832
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2022.parquet",
+          "size_bytes": 1041050,
+          "rows": 11252,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1910451
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2023.parquet",
+          "size_bytes": 1051632,
+          "rows": 11464,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1944301
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2024.parquet",
+          "size_bytes": 1032604,
+          "rows": 11222,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1896928
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2025.parquet",
+          "size_bytes": 997387,
+          "rows": 11040,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1798721
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094728_2026.parquet",
+          "size_bytes": 965156,
+          "rows": 42042,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2163633
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2012.parquet",
+          "size_bytes": 784583,
+          "rows": 6651,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1247189
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2013.parquet",
+          "size_bytes": 1339862,
+          "rows": 13086,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2426893
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2014.parquet",
+          "size_bytes": 1348013,
+          "rows": 13002,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2421597
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2015.parquet",
+          "size_bytes": 1291483,
+          "rows": 12983,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2360588
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2016.parquet",
+          "size_bytes": 1262247,
+          "rows": 12695,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2306429
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2017.parquet",
+          "size_bytes": 1313088,
+          "rows": 13001,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2381035
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2018.parquet",
+          "size_bytes": 1370350,
+          "rows": 13333,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2474308
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2019.parquet",
+          "size_bytes": 1344474,
+          "rows": 13100,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2418086
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2020.parquet",
+          "size_bytes": 1326654,
+          "rows": 12973,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2392717
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2021.parquet",
+          "size_bytes": 1294650,
+          "rows": 12877,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2348901
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2022.parquet",
+          "size_bytes": 1308051,
+          "rows": 12968,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2370394
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2023.parquet",
+          "size_bytes": 1323157,
+          "rows": 13051,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2394310
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2024.parquet",
+          "size_bytes": 1280782,
+          "rows": 12816,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2316875
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2025.parquet",
+          "size_bytes": 1250682,
+          "rows": 12631,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2243512
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2026.parquet",
+          "size_bytes": 904917,
+          "rows": 27382,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1801940
+        }
+      ]
+    },
+    {
+      "dataset": "roadways",
+      "files": 1,
+      "parquet_files": 1,
+      "tables": 1,
+      "rows": 35300,
+      "columns": 61,
+      "size_bytes": 9180118,
+      "size_mb": 9.180118,
+      "uncompressed_parquet_bytes": 10344631,
+      "uncompressed_parquet_mb": 10.344631,
+      "column_details": [
+        {
+          "name": "geometry",
+          "types": [
+            "binary"
+          ]
+        },
+        {
+          "name": "OBJECTID",
+          "types": [
+            "int64"
+          ]
+        },
+        {
+          "name": "ROUTE_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "FROM_MEASURE",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "TO_MEASURE",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "Shape__Length",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "Route_Display_Value",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Route_Signing",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Route_Number",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Route_Suffix",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Route_Qualifier",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Roadway_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Roadway_Feature",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "DOT_Region_Number",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "County_Name",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "County_Road_Number",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Roadway_Name",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Located_Muni_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Located_Muni_Name",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Owning_Muni_Name",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Owning_Muni_Type",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Federal_Aid_Highway",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Federal_Aid_Primary_1991",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Parkway_Flag",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "State_Highway_Number",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Urban_Area_FIPS_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Urban_Area_Name",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Indigenous_Territory",
+          "types": [
+            "null"
+          ]
+        },
+        {
+          "name": "Posted_Speed_Limit_MPH",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "One_Way",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "AADT_Current_Estimate",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "AADT_Last_Actual",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "AADT_Last_Actual_Count_Year",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "Overlap_Hierarchy",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "DOT_ID",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Id",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Direction_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Direction_Desc",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Maintenance_Jurisdiction_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Maintenance_Jurisdiction_Desc",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Owning_Jurisdiction_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Owning_Jurisdiction_Desc",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Functional_Class_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Functional_Class_Desc",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "National_Highway_System_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "National_Highway_System_Desc",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "MPO_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "MPO_Desc",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Pavement_Type_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Pavement_Type_Desc",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Owning_Muni_County_ID",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "National_Network_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "National_Network_Desc",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "Nat_Highway_Freight_Net_Code",
+          "types": [
+            "null"
+          ]
+        },
+        {
+          "name": "Nat_Highway_Freight_Net_Desc",
+          "types": [
+            "null"
+          ]
+        },
+        {
+          "name": "STRAHNET_Code",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "STRAHNET_Desc",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "AADT_Single_Unit",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "AADT_Combination_Unit",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "Overlap_Number",
+          "types": [
+            "double"
+          ]
+        },
+        {
+          "name": "_length",
+          "types": [
+            "null"
+          ]
+        }
+      ],
+      "file_details": [
+        {
+          "path": "roadways/roadways_06aa22b768c9214b.parquet",
+          "size_bytes": 9180118,
+          "rows": 35300,
+          "columns": 61,
+          "uncompressed_parquet_bytes": 10344631
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "files": 83,
+    "parquet_files": 83,
+    "tables": 3,
+    "rows": 1036809,
+    "columns": 422,
+    "size_bytes": 84336772,
+    "uncompressed_parquet_bytes": 148908085,
+    "dataset": "TOTAL",
+    "size_mb": 84.336772,
+    "uncompressed_parquet_mb": 148.908085
+  }
+}

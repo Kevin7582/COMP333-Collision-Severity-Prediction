@@ -26,11 +26,10 @@ WEATHER_END = "2026-06-11"  # Exclusive.
 WEATHER_OUTPUT_DIR = Path("data/raw/nyc_weather")
 
 ROADWAYS_URL = (
-    "https://gisportaldev.dot.ny.gov/server/rest/services/"
-    "Roadways/Roadways/MapServer/3/query"
+    "https://gis.dot.ny.gov/hostingny/rest/services/"
+    "Roadways/RoadwayDataViewer/FeatureServer/6/query"
 )
 ROADWAYS_OUTPUT_DIR = Path("data/raw/roadways")
 NYC_BOUNDING_BOX = "-74.30,40.45,-73.65,40.95"
-ROADWAY_FIELDS = (
-    "OBJECTID,SEGMENT_NAME,POSTED_SPEED_LIMIT,NUM_LANES,AADT,FUNC_CLASS,ONEWAY"
-)
+# Preserve every source attribute from the requested layer 6 inventory.
+ROADWAY_FIELDS = "*"

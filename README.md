@@ -77,6 +77,11 @@ variables are now DuckDB relations: use `.limit(5).df()` for a small preview,
 without a limit loads the full selected result into memory.
 
 Roadways are saved as GeoParquet, preserving geometry and EPSG:4326 metadata.
+The source is [NYSDOT Roadway Inventory, layer 6](https://gis.dot.ny.gov/hostingny/rest/services/Roadways/RoadwayDataViewer/FeatureServer/6).
+All source attributes are retained, using the existing NYC bounding box.
+Earlier layer 3 cache files belong to a different service and must not be used
+for layer 6 analysis or included in its statistics. Superseded local files can
+be kept under `data/archive/` outside the statistics script's `data/raw/` scan.
 For maps or spatial operations with GeoPandas, use
 `geopandas.read_parquet(roads_file)` to load the cached roads as a GeoDataFrame.
 Keep the notebook's shared DuckDB connection open while using any relation;
@@ -90,6 +95,11 @@ results. Rerun the roadway cell after a failure; restart the kernel after code
 changes so the notebook imports the updated downloader.
 
 ## Verify
+
+To collect local dataset file counts, logical table counts, row and column
+counts, and storage sizes, run `python project_statistics/collect_statistics.py`.
+See [project_statistics/README.md](project_statistics/README.md) for counting
+definitions and the generated Markdown, CSV, and JSON reports.
 
 ```powershell
 python -m unittest discover -s tests -v

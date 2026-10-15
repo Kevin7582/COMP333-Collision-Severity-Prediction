@@ -59,7 +59,10 @@ def _download_roadways(client, batch_size):
         raise RuntimeError("Roadway service did not return a matching record ID list")
     object_ids = sorted(set(data["objectIds"] or []))
     id_field = data.get("objectIdFieldName", "OBJECTID")
-    fields = list(dict.fromkeys([*config.ROADWAY_FIELDS.split(","), id_field]))
+    fields = (
+        "*" if config.ROADWAY_FIELDS.strip() == "*"
+        else ",".join(dict.fromkeys([*config.ROADWAY_FIELDS.split(","), id_field]))
+    )
     expected = len(object_ids)
     print(f"Expected roadways: {expected:,}")
 
@@ -69,7 +72,7 @@ def _download_roadways(client, batch_size):
             config.ROADWAYS_URL,
             data={
                 "objectIds": ",".join(map(str, ids)),
-                "outFields": ",".join(fields),
+                "outFields": fields,
                 "returnGeometry": "true",
                 "outSR": "4326",
                 "f": "geojson",
