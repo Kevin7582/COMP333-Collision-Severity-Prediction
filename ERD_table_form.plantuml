@@ -1,0 +1,62 @@
+@startuml
+title ERD - Phase 1
+
+entity Crash {
+    Collision_Id : Float <<PK>>
+    Crash_Date : Float Timestamp
+    Crash_Time : String
+    Borough : String
+    Latitude : Double
+    Longitude : Double
+    On_Street_Name : String
+    Corss_Street_Name : String
+    Off_Street_Name : String
+    Number_Of_Persons_Injured : Double
+    Number_Of_Persons_Killed : Double
+    Contributing_Factor_Vehicle_1 : String
+    Contributing_Factor_Vehicle_2 : String
+    Vehicle_Type_Code_1 : String
+    Vehicle_Type_Code_2 : String
+}
+
+entity Hourly_Weather{
+    Station : String
+    Date : Float Timestamp <<PK>>
+    Latitude : Double
+    Longitude : Double
+    Temperature : Double
+    Visibility : Double
+    Wind : Double
+    Precipitation : Double
+}
+
+entity Road {
+    Object_id : String <<PK>>
+    Route_id : String
+    From_measure : Double
+    To_measure : Double
+    Shape_Length : Double
+    Roadway_name : String
+    County_name : String
+    Roadway_type : String
+    Functional_class_desc : String
+    Posted_speed_limit_mph : Integer
+    One_way : String
+    Aadt_current_estimate : Integer
+    Aadt_last_actual_count_year : Integer
+}
+
+Crash ||--|{ Road : Was_On
+Crash ||--|{ Hourly_Weather : Occurs_Under
+
+@enduml
+
+entity Was_On{
+    Collision_Id : Float <<PK>> <<FK>>
+    Object_id : String <<PK>> <<FK>>
+}
+
+entity Occurs_Under{
+    Collision_Id : Float <<PK>> <<FK>>
+    Weather_Date : Float Timestamp <<PK>> <<FK>>
+}

@@ -1,0 +1,62 @@
+@startchen ERD Crash Prediction - Phase 1
+
+entity Crash {
+    Collision_Id <<Key>>
+    Crash_Date
+    Crash_Time
+    Borough
+    Latitude
+    Longitude
+    On_Street_Name
+    Corss_Street_Name
+    Off_Street_Name
+    Number_Of_Persons_Injured
+    Number_Of_Persons_Killed
+    Contributing_Factor_Vehicle_1
+    Contributing_Factor_Vehicle_2
+    Vehicle_Type_Code_1
+    Vehicle_Type_Code_2
+}
+
+entity Hourly_Weather{
+    Station <<key>>
+    Date
+    Latitude
+    Longitude
+    Temperature
+    Visibility
+    Wind
+    Precipitation
+}
+
+entity Road {
+    Object_id <<key>>
+    Route_id
+    From_measure
+    To_measure
+    Shape_Length
+    Roadway_name
+    County_name
+    Roadway_type
+    Functional_class_desc
+    Posted_speed_limit_mph
+    One_way
+    Aadt_current_estimate
+    Aadt_last_actual_count_year
+}
+
+relationship Was_On{
+
+}
+
+relationship Occurs_Under{
+
+}
+
+Crash =M= Was_On
+Was_On -M- Road
+
+Crash =M= Occurs_Under
+Occurs_Under -1- Hourly_Weather
+
+@endchen
