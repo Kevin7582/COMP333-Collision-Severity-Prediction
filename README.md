@@ -27,7 +27,9 @@ added as separate modules when those phases are implemented.
 
 ## Run
 
-From the repository root:
+Use Python 3.12 (the data workflow is tested on Python 3.12.7). Direct
+dependencies are pinned in `requirements.txt` so collaborators install the same
+versions. From the repository root:
 
 ```powershell
 python -m venv .venv
