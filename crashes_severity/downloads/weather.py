@@ -1,8 +1,11 @@
 """Discover NYC weather stations and cache their date-filtered observations."""
 
 from dataclasses import dataclass
+from hashlib import sha256
 from io import BytesIO
+import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 import pandas as pd
 import requests
@@ -60,6 +63,32 @@ def discover_nyc_stations(*, session=None):
     return stations.dropna(subset=["borough"]).copy()
 
 
+def weather_cache_path(station_id, year, start_date, end_date, output_dir=config.WEATHER_OUTPUT_DIR):
+    """Identify the source and requested UTC coverage within one calendar year."""
+    start = pd.to_datetime(start_date, utc=True)
+    end = pd.to_datetime(end_date, utc=True)
+    if start >= end:
+        raise ValueError("start_date must precede end_date")
+    start = max(start, pd.Timestamp(year=year, month=1, day=1, tz="UTC"))
+    end = min(end, pd.Timestamp(year=year + 1, month=1, day=1, tz="UTC"))
+    query = json.dumps([config.WEATHER_BASE_URL, start.isoformat(), end.isoformat()])
+    key = sha256(query.encode()).hexdigest()[:16]
+    return Path(output_dir) / f"GHCNh_{station_id}_{year}_{key}.parquet"
+
+
+def cached_weather_files(output_dir=config.WEATHER_OUTPUT_DIR,
+                         start_date=config.WEATHER_START, end_date=config.WEATHER_END):
+    """Find only caches for the configured window; never mix legacy snapshots."""
+    start, end = pd.to_datetime(start_date, utc=True), pd.to_datetime(end_date, utc=True)
+    if start >= end:
+        raise ValueError("start_date must precede end_date")
+    files = []
+    for year in range(start.year, (end - pd.Timedelta(nanoseconds=1)).year + 1):
+        pattern = weather_cache_path("*", year, start, end, output_dir).name
+        files.extend(sorted(Path(output_dir).glob(pattern)))
+    return files
+
+
 def download_station_weather(
     stations,
     output_dir=config.WEATHER_OUTPUT_DIR,
@@ -70,8 +99,8 @@ def download_station_weather(
 ):
     """Cache station-year Parquet files for [start_date, end_date).
 
-    Existing files are reused. Use a different output directory when changing
-    the date range so previously filtered files are not reused for a new range.
+    Cache filenames include source and per-year UTC window hashes. Matching
+    files are reused; legacy unkeyed caches are preserved but not trusted.
     Missing station-years (404) are skipped; other failures are returned to the
     caller so a notebook can report them and retry on its next run.
     """
@@ -89,7 +118,7 @@ def download_station_weather(
     for station in stations.itertuples(index=False):
         for year in range(start.year, last_year + 1):
             filename = f"GHCNh_{station.station_id}_{year}.parquet"
-            output_file = output_dir / filename
+            output_file = weather_cache_path(station.station_id, year, start, end, output_dir)
             if output_file.exists():
                 files.append(output_file)
                 continue
@@ -107,7 +136,13 @@ def download_station_weather(
                 chunk["station_id"] = station.station_id
                 chunk["station_name"] = station.name
                 chunk["borough"] = station.borough
-                chunk.to_parquet(output_file, index=False)
+                with NamedTemporaryFile(dir=output_dir, suffix=".tmp", delete=False) as temp:
+                    temporary = Path(temp.name)
+                try:
+                    chunk.to_parquet(temporary, index=False)
+                    temporary.replace(output_file)
+                finally:
+                    temporary.unlink(missing_ok=True)
                 files.append(output_file)
                 print(f"{year} | {station.name} | {len(chunk):,} observations")
             except Exception as error:
