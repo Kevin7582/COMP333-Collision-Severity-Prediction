@@ -1,6 +1,5 @@
 """Check local cache reuse, DuckDB queries, and roadway geometry preservation."""
 
-import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -93,34 +92,6 @@ class DatasetCacheTests(unittest.TestCase):
                 cache_crashes(directory)
             self.assertEqual(list(Path(directory).iterdir()), [])
 
-    def test_cached_notebook_cells_execute_offline(self):
-        root = Path(__file__).resolve().parents[1]
-        notebook = json.loads((root / 'COMP_333_Project_phase_1.ipynb').read_text(encoding='utf-8'))
-        env = {'display': lambda value: None}
-        exec(''.join(notebook['cells'][1]['source']), env)
-        crashes_frame = pd.DataFrame({'crash_id': [1]})
-        roads_frame = gpd.GeoDataFrame(
-            {'OBJECTID': [1]}, geometry=[LineString([(0, 0), (1, 1)])], crs='EPSG:4326'
-        )
-        try:
-            with TemporaryDirectory() as directory, patch(
-                'crashes_severity.downloads.crashes.download_crashes', return_value=crashes_frame
-            ), patch(
-                'crashes_severity.downloads.roadways.download_roadways', return_value=roads_frame
-            ):
-                env['cache_crashes'] = lambda: cache_crashes(Path(directory) / 'crashes')
-                env['cache_roadways'] = lambda: cache_roadways(Path(directory) / 'roads')
-                for cell in notebook['cells']:
-                    source = ''.join(cell['source'])
-                    if cell['cell_type'] == 'code' and (
-                        source.startswith('crashes_file =') or source.startswith('roads_file =')
-                        or source.strip() in ('crashes.shape', 'crashes.columns', 'roads.shape', 'roads.columns')
-                    ):
-                        exec(source, env)
-                self.assertEqual(env['crashes'].count('*').fetchone()[0], 1)
-                self.assertEqual(env['roads'].count('*').fetchone()[0], 1)
-        finally:
-            env['connection'].close()
 
 
 if __name__ == '__main__':

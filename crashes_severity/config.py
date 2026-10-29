@@ -3,9 +3,9 @@
 from pathlib import Path
 
 CRASHES_URL = "https://data.cityofnewyork.us/resource/h9gi-nx95.csv"
-CRASHES_START = "2001-01-01T00:00:00"
-CRASHES_END = "2024-12-31T23:59:59"
-CRASHES_LIMIT = 50_000
+CRASHES_START = "2025-01-01T00:00:00"
+CRASHES_END = "2025-12-31T23:59:59"
+CRASHES_LIMIT = 1_000_000
 CRASHES_OUTPUT_DIR = Path("data/raw/crashes")
 
 STATIONS_URL = (
@@ -21,8 +21,8 @@ WEATHER_BASE_URL = (
     "https://www.ncei.noaa.gov/oa/"
     "global-historical-climatology-network/hourly/access/by-year"
 )
-WEATHER_START = "2012-06-30"
-WEATHER_END = "2026-06-11"  # Exclusive.
+WEATHER_START = "2025-01-01"
+WEATHER_END = "2026-01-02"  # Exclusive; includes the NYC year-end UTC buffer.
 WEATHER_OUTPUT_DIR = Path("data/raw/nyc_weather")
 
 ROADWAYS_URL = (

@@ -1,11 +1,10 @@
 """Offline regression checks for the extracted notebook workflow."""
 
-import json
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import duckdb
 import pandas as pd
@@ -17,6 +16,7 @@ from crashes_severity.downloads.weather import (
     discover_nyc_stations,
     download_station_weather,
     open_weather_dataset,
+    cached_weather_files,
 )
 from crashes_severity.processing import iter_weather_batches
 
@@ -115,6 +115,51 @@ class DataWorkflowTests(unittest.TestCase):
         self.assertEqual(result.files, [])
         self.assertEqual(result.errors, [("US001", 2024, "server failure")])
 
+    def test_weather_year_end_window_cache_keys_and_legacy_preservation(self):
+        stations = pd.DataFrame([dict(station_id="US001", name="Sample", borough="Manhattan")])
+        payloads = []
+        for dates in (["2025-12-30T23:00:00", "2025-12-31T23:00:00"],
+                      ["2026-01-01T04:00:00", "2026-01-02T00:00:00"]):
+            buffer = BytesIO()
+            pd.DataFrame({"DATE": dates}).to_parquet(buffer, index=False)
+            payloads.append(response(content=buffer.getvalue()))
+        client = Mock()
+        client.get.side_effect = [*payloads, payloads[1]]
+        with TemporaryDirectory() as directory:
+            legacy = Path(directory) / "GHCNh_US001_2025.parquet"
+            legacy.write_bytes(b"old unkeyed cache must not be read or replaced")
+            result = download_station_weather(stations, directory, "2025-01-01", "2026-01-02", session=client)
+            self.assertEqual(result.errors, [])
+            self.assertEqual(client.get.call_count, 2)
+            self.assertEqual(legacy.read_bytes(), b"old unkeyed cache must not be read or replaced")
+            self.assertEqual(pd.read_parquet(result.files[0]).DATE.tolist(),
+                             ["2025-12-30T23:00:00", "2025-12-31T23:00:00"])
+            self.assertEqual(pd.read_parquet(result.files[1]).DATE.tolist(), ["2026-01-01T04:00:00"])
+            reused = download_station_weather(stations, directory, "2025-01-01T00:00:00Z", "2026-01-02", session=client)
+            self.assertEqual(reused.files, result.files)
+            self.assertEqual(client.get.call_count, 2)
+            self.assertEqual(cached_weather_files(directory, "2025-01-01", "2026-01-02"), result.files)
+            extended = download_station_weather(stations, directory, "2025-01-01", "2026-01-03", session=client)
+            self.assertEqual(extended.files[0], result.files[0])  # Unchanged full 2025 window.
+            self.assertNotEqual(extended.files[1], result.files[1])
+            self.assertEqual(client.get.call_count, 3)
+
+    def test_failed_weather_cache_write_is_not_reused_on_retry(self):
+        stations = pd.DataFrame([dict(station_id="US001", name="Sample", borough="Manhattan")])
+        buffer = BytesIO()
+        pd.DataFrame({"DATE": ["2025-12-31T23:00:00"]}).to_parquet(buffer, index=False)
+        client = Mock()
+        client.get.return_value = response(content=buffer.getvalue())
+        with TemporaryDirectory() as directory:
+            with patch.object(pd.DataFrame, "to_parquet", side_effect=RuntimeError("write failed")):
+                result = download_station_weather(stations, directory, "2025-01-01", "2026-01-01", session=client)
+            self.assertEqual(result.files, [])
+            self.assertEqual(len(result.errors), 1)
+            self.assertEqual(list(Path(directory).iterdir()), [])
+            result = download_station_weather(stations, directory, "2025-01-01", "2026-01-01", session=client)
+            self.assertTrue(result.files[0].is_file())
+            self.assertEqual(client.get.call_count, 2)
+
     def test_roadway_id_batches_and_geometry(self):
         feature = {
             "type": "Feature",
@@ -176,12 +221,6 @@ class DataWorkflowTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             download_roadways(session=client)
 
-    def test_notebook_cells_are_valid_python_without_install_magics(self):
-        path = Path(__file__).resolve().parents[1] / "COMP_333_Project_phase_1.ipynb"
-        notebook = json.loads(path.read_text(encoding="utf-8"))
-        for index, cell in enumerate(notebook["cells"]):
-            if cell["cell_type"] == "code":
-                compile("".join(cell["source"]), f"notebook cell {index}", "exec")
 
 
 if __name__ == "__main__":

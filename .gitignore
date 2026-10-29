@@ -4,3 +4,7 @@ __pycache__/
 .ipynb_checkpoints/
 data/raw/
 data/archive/
+data/integrated/
+
+# macOS
+.DS_Store
