@@ -6,7 +6,15 @@ import numpy as np
 import pandas as pd
 from pyproj import Geod
 
-from .schema import IntegrationConfig, WEATHER_COLUMNS, WEATHER_VALUES, WEATHER_QC, require_columns, valid_coordinates
+from .schema import (
+    IntegrationConfig,
+    WEATHER_COLUMNS,
+    WEATHER_VALUES,
+    WEATHER_QC,
+    WEATHER_MEASUREMENT_CODES,
+    require_columns,
+    valid_coordinates,
+)
 
 GEOD = Geod(ellps="WGS84")
 CORE_WEATHER = ("temperature", "visibility", "wind_speed", "relative_humidity")
@@ -86,14 +94,18 @@ class WeatherMatcher:
                 numeric = numeric.where(numeric.between(0, 360))  # e.g. 999 stays in *_raw
             elif col == "relative_humidity":
                 numeric = numeric.where(numeric.between(0, 100))
-            elif col in ("visibility", "wind_speed", "precipitation"):
+            elif col in ("visibility", "wind_speed", "precipitation", "snow_depth"):
                 numeric = numeric.where(numeric >= 0)
             self.diagnostics["numeric_values_made_missing"][col] = int((weather[col].notna() & numeric.isna()).sum())
             weather[col] = numeric
         weather["measurement_count"] = weather[list(CORE_WEATHER)].notna().sum(axis=1)
         keys = ["station_id", "DATE"]
         weather["duplicate_count"] = weather.groupby(keys).station_id.transform("size")
-        fingerprint_columns = [*WEATHER_VALUES, *WEATHER_QC, "precipitation_Measurement_Code"]
+        fingerprint_columns = [
+            *WEATHER_VALUES,
+            *WEATHER_QC,
+            *WEATHER_MEASUREMENT_CODES,
+        ]
         weather["_fingerprint"] = ""
         duplicates = weather.duplicated(keys, keep=False)
         if duplicates.any():
@@ -136,7 +148,7 @@ class WeatherMatcher:
         for col in WEATHER_VALUES:
             result[f"weather_{col}"] = np.nan
             result[f"weather_{col}_raw"] = pd.Series(index=result.index, dtype="string")
-        for col in (*WEATHER_QC, "precipitation_Measurement_Code"):
+        for col in (*WEATHER_QC, *WEATHER_MEASUREMENT_CODES):
             result[f"weather_{col}"] = pd.Series(index=result.index, dtype="string")
         if not usable.any() or self.stations.empty:
             return result
@@ -182,6 +194,6 @@ class WeatherMatcher:
             result.loc[idx, "weather_time_difference_minutes"] = (matches.crash_timestamp_utc - matches.DATE).dt.total_seconds() / 60
             for col in (*WEATHER_VALUES, "duplicate_count", "duplicate_conflict", "measurement_count"):
                 result.loc[idx, f"weather_{col}"] = matches[col]
-            for col in (*WEATHER_QC, "precipitation_Measurement_Code", *(f"{c}_raw" for c in WEATHER_VALUES)):
+            for col in (*WEATHER_QC, *WEATHER_MEASUREMENT_CODES, *(f"{c}_raw" for c in WEATHER_VALUES)):
                 result.loc[idx, f"weather_{col}"] = matches[col].astype("string")
         return result

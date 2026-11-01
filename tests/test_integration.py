@@ -129,7 +129,8 @@ def weather_fixture(times, station="A", longitude=-73.98):
         row = dict.fromkeys(WEATHER_COLUMNS)
         row.update(STATION=station, station_id=station, DATE=time, LATITUDE=40.75,
                    LONGITUDE=longitude, temperature=10.0, visibility="16.093",
-                   relative_humidity="80", wind_direction="999", temperature_Quality_Code="1")
+                   relative_humidity="80", wind_direction="999", temperature_Quality_Code="1", 
+                   snow_depth="125", snow_depth_Quality_Code="1",snow_depth_Measurement_Code="E")
         rows.append(row)
     return pd.DataFrame(rows, columns=WEATHER_COLUMNS)
 
@@ -216,6 +217,39 @@ class WeatherIntegrationTests(unittest.TestCase):
         self.assertEqual(matcher.match(timestamped_crash(latitude=0)).iloc[0].weather_match_status, "invalid_coordinates")
         self.assertEqual(matcher.match(timestamped_crash(time="bad")).iloc[0].weather_match_status, "invalid_timestamp")
 
+    def test_snow_depth_integration(self):
+        weather = weather_fixture(["2025-01-01T17:00:00Z"])
+
+        weather.loc[0, "snow_depth"] = "125"
+
+        matcher = WeatherMatcher(weather)
+        result = matcher.match(timestamped_crash())
+
+        row = result.iloc[0]
+
+        # Snow depth is successfully integrated
+        self.assertEqual(row.weather_snow_depth, 125.0)
+
+        # Original measurement is preserved
+        self.assertEqual(row.weather_snow_depth_raw, "125")
+
+        # Quality and measurement metadata are preserved
+        self.assertEqual(
+            row.weather_snow_depth_Quality_Code, "1"
+        )
+        self.assertEqual(
+            row.weather_snow_depth_Measurement_Code, "E"
+        )
+
+        # Negative snow depth should be invalid
+        weather.loc[0, "snow_depth"] = "-5"
+
+        result = WeatherMatcher(weather).match(timestamped_crash())
+        row = result.iloc[0]
+
+        self.assertTrue(pd.isna(row.weather_snow_depth))
+        self.assertEqual(row.weather_snow_depth_raw, "-5")
+
 
 def full_crash_fixture():
     row = dict.fromkeys(CRASH_COLUMNS)
@@ -285,13 +319,35 @@ class PipelineTests(unittest.TestCase):
             report = run_pipeline(crash_path, road_path, [weather_path], output_dir=root / "integrated")
             self.assertEqual({p.name for p in (root / "integrated").iterdir()},
                              {"collisions_2025.parquet", "validation.json", "manifest.json"})
+
             out = pd.read_parquet(root / "integrated/collisions_2025.parquet")
+
             self.assertEqual(out.crash_id.tolist(), [1, 2])
             self.assertEqual(report["road_match_percent"], 50)
             self.assertEqual(report["weather_match_percent"], 50)
             self.assertEqual(before, [file_hash(p) for p in paths])
+
+            # Verify the snow_depth column exists in the integrated dataset
+            self.assertIn("weather_snow_depth", out.columns)
+            self.assertIn("weather_snow_depth_raw", out.columns)
+
+            # Verify snow_depth is correctly integrated for the matched crash
+            self.assertEqual(out.loc[0, "weather_snow_depth"], 125.0)
+            self.assertEqual(out.loc[0, "weather_snow_depth_raw"], "125")
+
+            # Verify snow_depth quality and measurement metadata
+            self.assertEqual(
+                out.loc[0, "weather_snow_depth_Quality_Code"], "1"
+            )
+            self.assertEqual(
+                out.loc[0, "weather_snow_depth_Measurement_Code"], "E"
+            )
+
+            # Verify unmatched crash has no road or weather information
             self.assertTrue(pd.isna(out.loc[1, "road_OBJECTID"]))
             self.assertTrue(pd.isna(out.loc[1, "weather_station_id"]))
+            self.assertTrue(pd.isna(out.loc[1, "weather_snow_depth"]))
+            self.assertTrue(pd.isna(out.loc[1, "weather_snow_depth_raw"]))
             saved = {p.name: file_hash(p) for p in (root / "integrated").iterdir()}
             for output in (root / "sample_only", root / "integrated"):
                 terminal = StringIO()

@@ -25,21 +25,47 @@ ROAD_COLUMNS = (
 )
 WEATHER_VALUES = (
     "temperature", "visibility", "wind_speed", "wind_direction",
-    "relative_humidity", "precipitation",
+    "relative_humidity", "precipitation", "snow_depth",
 )
-WEATHER_QC = tuple(f"{c}_Quality_Code" for c in WEATHER_VALUES)
+
+WEATHER_QC = tuple(
+    f"{c}_Quality_Code" for c in WEATHER_VALUES
+)
+
+WEATHER_MEASUREMENT_CODES = (
+    "precipitation_Measurement_Code",
+    "snow_depth_Measurement_Code",
+)
+
 WEATHER_COLUMNS = (
     "STATION", "station_id", "DATE", "LATITUDE", "LONGITUDE",
-    *WEATHER_VALUES, *WEATHER_QC, "precipitation_Measurement_Code",
+    *WEATHER_VALUES,
+    *WEATHER_QC,
+    *WEATHER_MEASUREMENT_CODES,
 )
 NYC_COUNTIES = ("Bronx", "Kings", "New York", "Queens", "Richmond")
 # Deliberate allowlist: outcomes, IDs, match evidence and conditional fields never
 # enter model inputs implicitly. Vehicle types assume prediction at crash reporting.
 MODEL_FEATURES = (
-    "crash_hour", "crash_weekday", "crash_month", "borough",
-    "vehicle_type_code1", "vehicle_type_code2", "weather_temperature",
-    "weather_visibility", "weather_wind_speed", "weather_relative_humidity",
-    "road_Roadway_Type", "road_Functional_Class_Desc",
+    # Crash information
+    "crash_hour",
+    "crash_weekday",
+    "crash_month",
+    "borough",
+    "vehicle_type_code1",
+    "vehicle_type_code2",
+
+    # Weather information
+    "weather_temperature",
+    "weather_visibility",
+    "weather_wind_speed",
+    "weather_relative_humidity",
+    "weather_precipitation",  # Added
+    "weather_snow_depth",     # Added
+
+    # Road information
+    "road_Roadway_Type",
+    "road_Functional_Class_Desc",
 )
 
 

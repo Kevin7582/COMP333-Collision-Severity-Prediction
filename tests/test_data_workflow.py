@@ -77,24 +77,33 @@ class DataWorkflowTests(unittest.TestCase):
         observations = pd.DataFrame({
             "DATE": ["2024-01-01", "2024-01-02", "2024-01-02", "2024-01-03"],
             "value": [0, 1, 1, 2],
+            "snow_depth": [0, 25, 25, 40],  # Changed 30 to 25
         })
         buffer = BytesIO()
         observations.to_parquet(buffer, index=False)
         client = Mock()
         client.get.return_value = response(content=buffer.getvalue())
+
         with TemporaryDirectory() as directory:
             result = download_station_weather(
                 stations, directory, "2024-01-02", "2024-01-03", session=client
             )
             self.assertEqual(result.errors, [])
             self.assertEqual(len(result.files), 1)
+
             saved = pd.read_parquet(result.files[0])
             self.assertEqual(len(saved), 2)
             self.assertEqual(saved.station_name.tolist(), ["Sample", "Sample"])
+
+            # NEW: Verify snow_depth is preserved in the downloaded data
+            self.assertIn("snow_depth", saved.columns)
+            self.assertEqual(saved.snow_depth.tolist(), [25, 25])
+
             download_station_weather(
                 stations, directory, "2024-01-02", "2024-01-03", session=client
             )
             self.assertEqual(client.get.call_count, 1)
+
             with duckdb.connect() as connection:
                 weather = open_weather_dataset(result.files, connection)
                 batches = list(iter_weather_batches(weather))
@@ -221,7 +230,17 @@ class DataWorkflowTests(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             download_roadways(session=client)
 
+    def test_weather_different_snow_depth_values_are_preserved(self):
+        observations = pd.DataFrame({
+            "DATE": ["2024-01-02", "2024-01-02"],
+            "snow_depth": [25, 30],
+        })
 
+        with duckdb.connect() as connection:
+            weather = connection.from_df(observations)
+            batches = list(iter_weather_batches(weather))
+
+            self.assertEqual(sum(len(batch) for batch in batches), 2)
 
 if __name__ == "__main__":
     unittest.main()
