@@ -50,16 +50,19 @@ def crash_names(row):
     """Use the on-street as primary; otherwise evaluate both fallback streets."""
     primary = row.get("on_street_name")
     fields = [primary] if normalize_name(primary) else [row.get("off_street_name"), row.get("cross_street_name")]
-    if not normalize_name(primary) and pd.notna(row.get("cross_street_name")):
-        # NYC's cross_street_name often contains an off-intersection address.
+    if not normalize_name(primary):
+        # Either fallback field can contain an off-intersection address.
         # Only strip an initial house-number token when the remainder contains
         # at least two tokens and a recognized street type, or is BROADWAY.
-        address = re.match(r"^\s*\d+[A-Z]?(?:-\d+[A-Z]?)?\s+(.+)$", str(row.cross_street_name).upper())
-        if address:
-            tail = normalize_name(address.group(1))
-            types = set(ABBREVIATIONS.values()) - {"N", "S", "E", "W"}
-            if (len(tail.split()) >= 2 and types.intersection(tail.split())) or tail == "BROADWAY":
-                fields.append(address.group(1))
+        for field in fields.copy():
+            if pd.isna(field):
+                continue
+            address = re.match(r"^\s*\d+[A-Z]?(?:-\d+[A-Z]?)?\s+(.+)$", str(field).upper())
+            if address:
+                tail = normalize_name(address.group(1))
+                types = set(ABBREVIATIONS.values()) - {"N", "S", "E", "W"}
+                if (len(tail.split()) >= 2 and types.intersection(tail.split())) or tail == "BROADWAY":
+                    fields.append(address.group(1))
     names = set()
     for field in fields:
         if pd.notna(field):

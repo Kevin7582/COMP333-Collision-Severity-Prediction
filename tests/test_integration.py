@@ -66,8 +66,9 @@ class RoadIntegrationTests(unittest.TestCase):
     def test_fallback_addresses_do_not_confuse_house_and_street_numbers(self):
         for address, road in (("615 W 143 ST", "W 143RD ST"), ("39-31 65 PL", "65TH PL"),
                               ("2501 WASHINGTON AVE", "WASHINGTON AVE"), ("65 PLACE", "65TH PL")):
-            row = RoadMatcher(roads_fixture([road])).match(crash_fixture(None, cross_street_name=address)).iloc[0]
-            self.assertEqual(row.road_name_similarity, 1, address)
+            for field in ("off_street_name", "cross_street_name"):
+                row = RoadMatcher(roads_fixture([road])).match(crash_fixture(None, **{field: address})).iloc[0]
+                self.assertEqual(row.road_name_similarity, 1, (field, address))
         self.assertEqual(name_similarity("E 51 ST", "W 51 ST"), 0)
 
     def test_intersection_without_primary_and_composite_name_are_ambiguous(self):
