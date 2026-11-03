@@ -286,7 +286,7 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual({p.name for p in (root / "integrated").iterdir()},
                              {"collisions_2025.parquet", "validation.json", "manifest.json"})
             out = pd.read_parquet(root / "integrated/collisions_2025.parquet")
-            self.assertEqual(out.crash_id.tolist(), [1, 2])
+            self.assertEqual(out.crash_id.tolist(), ["1", "2"])
             self.assertEqual(report["road_match_percent"], 50)
             self.assertEqual(report["weather_match_percent"], 50)
             self.assertEqual(before, [file_hash(p) for p in paths])

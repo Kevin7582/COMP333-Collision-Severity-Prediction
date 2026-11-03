@@ -51,7 +51,7 @@ def download_crashes(
             timeout=120,
         )
         response.raise_for_status()
-        chunk = pd.read_csv(StringIO(response.text), low_memory=False)
+        chunk = pd.read_csv(StringIO(response.text), low_memory=False, dtype={"collision_id": "string"})
         frames.append(chunk.rename(columns={"collision_id": "crash_id"}))
         print(f"Downloaded {sum(len(frame) for frame in frames):,} rows")
     return pd.concat(frames, ignore_index=True) if frames else pd.DataFrame()
@@ -85,7 +85,7 @@ def cache_crashes(
     crashes = download_crashes(start_date, end_date, max_rows, session=session)
     if crashes.empty and len(crashes.columns) == 0:
         # DuckDB needs at least one column, even when there are no records.
-        crashes = pd.DataFrame({"crash_id": pd.Series(dtype="int64")})
+        crashes = pd.DataFrame({"crash_id": pd.Series(dtype="string")})
     output_dir.mkdir(parents=True, exist_ok=True)
     with NamedTemporaryFile(dir=output_dir, suffix=".tmp", delete=False) as temp:
         temporary_file = Path(temp.name)
