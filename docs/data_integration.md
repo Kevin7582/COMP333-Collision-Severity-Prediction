@@ -28,7 +28,7 @@ Only selected columns are loaded. Missing fields, incompatible Arrow types, dupl
 
 Validate crash coordinates against longitude −74.30 to −73.65 and latitude 40.45 to 40.95. Project points and road geometries to **EPSG:32618**, measured in metres. Restrict roads to the five NYC counties and search within **50 m**.
 
-Normalize case, punctuation, diacritics, whitespace, common abbreviations, compass directions and numbered-street ordinals. Prefer the on-street name; use off-/cross-street fallbacks when absent. Split explicit intersection names. Recognize house numbers in cross-street addresses without removing numbered-street identities (`39-31 65 PL` can match `65TH PL`). Use `SequenceMatcher(..., autojunk=False)`; different number tokens or opposing explicit directions score zero.
+Normalize case, punctuation, diacritics, whitespace, common abbreviations, compass directions and numbered-street ordinals. Prefer the on-street name; use off-/cross-street fallbacks when absent. Split explicit intersection names. Recognize house numbers in either fallback field without removing numbered-street identities (`39-31 65 PL` can match `65TH PL`). Use `SequenceMatcher(..., autojunk=False)`; different number tokens or opposing explicit directions score zero.
 
 ```text
 score = 0.65 × name_similarity + 0.35 × (1 − distance_m / 50)
