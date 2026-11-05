@@ -60,7 +60,9 @@ collection errors stop integration and must be retried.
 Roadways use [NYS DOT Roadway Inventory Layer 6](https://gis.dot.ny.gov/hostingny/rest/services/Roadways/RoadwayDataViewer/FeatureServer/6).
 Downloads verify all requested IDs and reject incomplete responses. GeoParquet
 preserves geometry and EPSG:4326; do not use old Layer 3 caches for integration.
-The crash downloader renames the source `collision_id` to `crash_id`.
+The crash downloader reads the source `collision_id` as text and renames it to
+`crash_id`. Integration preserves text IDs and converts legacy numeric IDs to
+text, rejecting missing, blank or duplicate IDs. Existing caches can be reused.
 
 The notebook uses DuckDB relations for exploration: `.limit(5).df()` previews
 rows and `.columns` lists fields. Calling `.df()` without a limit loads the full

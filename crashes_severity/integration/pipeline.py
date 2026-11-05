@@ -16,7 +16,7 @@ from .roads import RoadMatcher
 from .weather import WeatherMatcher, crash_timestamps
 from .schema import (
     CRASH_COLUMNS, ROAD_COLUMNS, WEATHER_COLUMNS, MODEL_FEATURES,
-    IntegrationConfig, read_selected, require_columns, valid_coordinates,
+    IntegrationConfig, read_selected, require_columns, valid_coordinates, normalize_crash_ids,
 )
 
 
@@ -30,9 +30,8 @@ def file_hash(path):
 
 def prepare_crashes(crashes):
     require_columns(crashes, CRASH_COLUMNS, "crashes")
-    if crashes.crash_id.isna().any() or crashes.crash_id.duplicated().any():
-        raise ValueError("Crash IDs must be nonnull and unique; resolve duplicate source records first")
     crashes = crashes.reset_index(drop=True).copy()
+    crashes["crash_id"] = normalize_crash_ids(crashes.crash_id)
     dates = pd.to_datetime(crashes.crash_date, errors="coerce", format="mixed")
     if dates.dropna().dt.year.ne(2025).any():
         raise ValueError("The 2025 integration received crashes from another year")

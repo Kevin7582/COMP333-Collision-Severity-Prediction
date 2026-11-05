@@ -36,7 +36,7 @@ class DataWorkflowTests(unittest.TestCase):
             response(text="collision_id\n3\n"),
         ]
         result = download_crashes(max_rows=50_001, session=client)
-        self.assertEqual(result.crash_id.tolist(), [1, 2, 3])
+        self.assertEqual(result.crash_id.tolist(), ["1", "2", "3"])
         self.assertNotIn("collision_id", result.columns)
         calls = client.get.call_args_list
         self.assertEqual(calls[1].kwargs["params"]["$limit"], 50_000)

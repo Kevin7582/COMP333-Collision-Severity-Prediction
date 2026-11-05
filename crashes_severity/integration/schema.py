@@ -1,6 +1,7 @@
 """Selected working schema from COMP333_2025_Updated_Column_Selection.docx."""
 
 from dataclasses import dataclass
+from numbers import Integral, Real
 from pathlib import Path
 
 import geopandas as gpd
@@ -98,7 +99,7 @@ def read_selected(path, columns, *, geometry=False):
     if missing:
         raise ValueError(f"{path}: missing required fields: {', '.join(missing)}")
     numeric = {
-        "crash_id", "latitude", "longitude", "zip_code", "number_of_persons_injured",
+        "latitude", "longitude", "zip_code", "number_of_persons_injured",
         "number_of_persons_killed", "OBJECTID", "FROM_MEASURE", "TO_MEASURE",
         "Posted_Speed_Limit_MPH", "AADT_Current_Estimate", "AADT_Last_Actual_Count_Year",
         "LATITUDE", "LONGITUDE", "temperature", "wind_speed", "precipitation",
@@ -110,6 +111,8 @@ def read_selected(path, columns, *, geometry=False):
         is_number = pa.types.is_integer(dtype) or pa.types.is_floating(dtype)
         is_text = pa.types.is_string(dtype) or pa.types.is_large_string(dtype)
         valid = is_number if name in numeric else is_text
+        if name == "crash_id":
+            valid = is_text or is_number
         if name in WEATHER_VALUES or name.endswith("_Quality_Code"):
             valid = is_number or is_text
         if name in ("DATE", "crash_date"):
@@ -120,6 +123,30 @@ def read_selected(path, columns, *, geometry=False):
             raise ValueError(f"{path}: unsupported type {dtype} for {name}")
     reader = gpd.read_parquet if geometry else pd.read_parquet
     return reader(path, columns=list(columns))
+
+
+def normalize_crash_ids(values):
+    """Preserve text IDs and read legacy numeric caches without losing precision."""
+    def as_text(value):
+        if pd.isna(value):
+            raise ValueError("Crash IDs must be nonnull and nonblank")
+        if isinstance(value, str):
+            if not value.strip():
+                raise ValueError("Crash IDs must be nonnull and nonblank")
+            return value
+        if isinstance(value, Integral) and not isinstance(value, (bool, np.bool_)):
+            return str(value)
+        # Float caches can arise from missing numeric IDs. Reject values whose
+        # integer identity may already have been lost to floating-point rounding.
+        if (isinstance(value, Real) and not isinstance(value, (bool, np.bool_))
+                and np.isfinite(value) and float(value).is_integer() and abs(value) < 2**53):
+            return str(int(value))
+        raise ValueError("Crash IDs must be text or exact integers; invalid legacy numeric ID")
+
+    result = values.map(as_text).astype("string")
+    if result.duplicated().any():
+        raise ValueError("Crash IDs must be unique; resolve duplicate source records first")
+    return result
 
 
 def valid_coordinates(frame, config, *, lon="longitude", lat="latitude"):
