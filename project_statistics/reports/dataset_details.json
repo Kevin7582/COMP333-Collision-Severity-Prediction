@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-10-15T20:23:57.895986+00:00",
+  "generated_at_utc": "2026-11-05T21:02:18.031658+00:00",
   "data_root": "C:\\Users\\kevin\\Documents\\University\\COMP 333\\COMP333-Collision-Severity-Prediction\\data\\raw",
   "definitions": {
     "tables": "One logical table per folder containing Parquet files; no persistent SQL tables are counted.",
@@ -12,15 +12,15 @@
   "datasets": [
     {
       "dataset": "crashes",
-      "files": 1,
-      "parquet_files": 1,
+      "files": 2,
+      "parquet_files": 2,
       "tables": 1,
-      "rows": 50000,
+      "rows": 135546,
       "columns": 29,
-      "size_bytes": 1038777,
-      "size_mb": 1.038777,
-      "uncompressed_parquet_bytes": 1356002,
-      "uncompressed_parquet_mb": 1.356002,
+      "size_bytes": 4540815,
+      "size_mb": 4.540815,
+      "uncompressed_parquet_bytes": 6732322,
+      "uncompressed_parquet_mb": 6.732322,
       "column_details": [
         {
           "name": "crash_date",
@@ -91,6 +91,7 @@
         {
           "name": "number_of_persons_killed",
           "types": [
+            "double",
             "int64"
           ]
         },
@@ -204,20 +205,27 @@
           "rows": 50000,
           "columns": 29,
           "uncompressed_parquet_bytes": 1356002
+        },
+        {
+          "path": "crashes/crashes_66dc793040656e22.parquet",
+          "size_bytes": 3502038,
+          "rows": 85546,
+          "columns": 29,
+          "uncompressed_parquet_bytes": 5376320
         }
       ]
     },
     {
       "dataset": "nyc_weather",
-      "files": 81,
-      "parquet_files": 81,
+      "files": 47,
+      "parquet_files": 47,
       "tables": 1,
-      "rows": 951509,
+      "rows": 513586,
       "columns": 332,
-      "size_bytes": 74117877,
-      "size_mb": 74.117877,
-      "uncompressed_parquet_bytes": 137207452,
-      "uncompressed_parquet_mb": 137.207452,
+      "size_bytes": 39993535,
+      "size_mb": 39.993535,
+      "uncompressed_parquet_bytes": 70949361,
+      "uncompressed_parquet_mb": 70.949361,
       "column_details": [
         {
           "name": "STATION",
@@ -2214,34 +2222,6 @@
       ],
       "file_details": [
         {
-          "path": "nyc_weather/GHCNh_USI0000KJRB_2016.parquet",
-          "size_bytes": 690724,
-          "rows": 11484,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 1447328
-        },
-        {
-          "path": "nyc_weather/GHCNh_USI0000KJRB_2017.parquet",
-          "size_bytes": 1751545,
-          "rows": 34456,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 4757606
-        },
-        {
-          "path": "nyc_weather/GHCNh_USI0000KJRB_2018.parquet",
-          "size_bytes": 1338762,
-          "rows": 27262,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 3534498
-        },
-        {
-          "path": "nyc_weather/GHCNh_USI0000KJRB_2019.parquet",
-          "size_bytes": 873654,
-          "rows": 10202,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 1550500
-        },
-        {
           "path": "nyc_weather/GHCNh_USI0000KJRB_2020.parquet",
           "size_bytes": 865637,
           "rows": 10493,
@@ -2284,6 +2264,13 @@
           "uncompressed_parquet_bytes": 1562714
         },
         {
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2025_1f903ee86ee2e3e0.parquet",
+          "size_bytes": 851664,
+          "rows": 10522,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1574541
+        },
+        {
           "path": "nyc_weather/GHCNh_USI0000KJRB_2026.parquet",
           "size_bytes": 500928,
           "rows": 4563,
@@ -2291,60 +2278,11 @@
           "uncompressed_parquet_bytes": 668415
         },
         {
-          "path": "nyc_weather/GHCNh_USL000BATN6_2012.parquet",
-          "size_bytes": 354436,
-          "rows": 4365,
+          "path": "nyc_weather/GHCNh_USI0000KJRB_2026_96953152cf5ba12e.parquet",
+          "size_bytes": 220095,
+          "rows": 33,
           "columns": 332,
-          "uncompressed_parquet_bytes": 512760
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BATN6_2013.parquet",
-          "size_bytes": 468382,
-          "rows": 8673,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 882475
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BATN6_2014.parquet",
-          "size_bytes": 454413,
-          "rows": 8687,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 854907
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BATN6_2015.parquet",
-          "size_bytes": 444946,
-          "rows": 8388,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 823956
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BATN6_2016.parquet",
-          "size_bytes": 456472,
-          "rows": 8657,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 849534
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BATN6_2017.parquet",
-          "size_bytes": 445198,
-          "rows": 8354,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 822501
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BATN6_2018.parquet",
-          "size_bytes": 453100,
-          "rows": 8655,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 850541
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BATN6_2019.parquet",
-          "size_bytes": 453050,
-          "rows": 8624,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 848578
+          "uncompressed_parquet_bytes": 25742
         },
         {
           "path": "nyc_weather/GHCNh_USL000BATN6_2020.parquet",
@@ -2389,6 +2327,13 @@
           "uncompressed_parquet_bytes": 846182
         },
         {
+          "path": "nyc_weather/GHCNh_USL000BATN6_2025_1f903ee86ee2e3e0.parquet",
+          "size_bytes": 455534,
+          "rows": 8579,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 846182
+        },
+        {
           "path": "nyc_weather/GHCNh_USL000BATN6_2026.parquet",
           "size_bytes": 271273,
           "rows": 2019,
@@ -2396,60 +2341,11 @@
           "uncompressed_parquet_bytes": 214218
         },
         {
-          "path": "nyc_weather/GHCNh_USL000BGNN4_2012.parquet",
-          "size_bytes": 381844,
-          "rows": 4401,
+          "path": "nyc_weather/GHCNh_USL000BATN6_2026_96953152cf5ba12e.parquet",
+          "size_bytes": 211472,
+          "rows": 24,
           "columns": 332,
-          "uncompressed_parquet_bytes": 524219
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BGNN4_2013.parquet",
-          "size_bytes": 541934,
-          "rows": 8486,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 1022939
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BGNN4_2014.parquet",
-          "size_bytes": 484946,
-          "rows": 7422,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 891552
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BGNN4_2015.parquet",
-          "size_bytes": 444804,
-          "rows": 8313,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 816677
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BGNN4_2016.parquet",
-          "size_bytes": 458946,
-          "rows": 8644,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 847704
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BGNN4_2017.parquet",
-          "size_bytes": 456449,
-          "rows": 8684,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 854109
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BGNN4_2018.parquet",
-          "size_bytes": 455688,
-          "rows": 8661,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 851265
-        },
-        {
-          "path": "nyc_weather/GHCNh_USL000BGNN4_2019.parquet",
-          "size_bytes": 454765,
-          "rows": 8559,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 843426
+          "uncompressed_parquet_bytes": 17945
         },
         {
           "path": "nyc_weather/GHCNh_USL000BGNN4_2020.parquet",
@@ -2464,62 +2360,6 @@
           "rows": 5121,
           "columns": 332,
           "uncompressed_parquet_bytes": 503766
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00014732_2012.parquet",
-          "size_bytes": 779810,
-          "rows": 6707,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 1248275
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00014732_2013.parquet",
-          "size_bytes": 1341093,
-          "rows": 13292,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2432862
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00014732_2014.parquet",
-          "size_bytes": 1361588,
-          "rows": 13417,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2466919
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00014732_2015.parquet",
-          "size_bytes": 1307270,
-          "rows": 13287,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2397711
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00014732_2016.parquet",
-          "size_bytes": 1284898,
-          "rows": 13000,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2364422
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00014732_2017.parquet",
-          "size_bytes": 1359357,
-          "rows": 13672,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2482299
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00014732_2018.parquet",
-          "size_bytes": 1416492,
-          "rows": 13922,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2568766
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00014732_2019.parquet",
-          "size_bytes": 1394113,
-          "rows": 13718,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2518374
         },
         {
           "path": "nyc_weather/GHCNh_USW00014732_2020.parquet",
@@ -2564,6 +2404,13 @@
           "uncompressed_parquet_bytes": 2275793
         },
         {
+          "path": "nyc_weather/GHCNh_USW00014732_2025_1f903ee86ee2e3e0.parquet",
+          "size_bytes": 1273481,
+          "rows": 12951,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2297080
+        },
+        {
           "path": "nyc_weather/GHCNh_USW00014732_2026.parquet",
           "size_bytes": 1037125,
           "rows": 33046,
@@ -2571,60 +2418,11 @@
           "uncompressed_parquet_bytes": 2098893
         },
         {
-          "path": "nyc_weather/GHCNh_USW00094728_2012.parquet",
-          "size_bytes": 640250,
-          "rows": 5711,
+          "path": "nyc_weather/GHCNh_USW00014732_2026_96953152cf5ba12e.parquet",
+          "size_bytes": 227459,
+          "rows": 181,
           "columns": 332,
-          "uncompressed_parquet_bytes": 979633
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094728_2013.parquet",
-          "size_bytes": 1045056,
-          "rows": 11080,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 1891475
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094728_2014.parquet",
-          "size_bytes": 1040923,
-          "rows": 11169,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 1890523
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094728_2015.parquet",
-          "size_bytes": 1003429,
-          "rows": 11010,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 1836903
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094728_2016.parquet",
-          "size_bytes": 983025,
-          "rows": 10661,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 1784879
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094728_2017.parquet",
-          "size_bytes": 1033850,
-          "rows": 11262,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 1892640
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094728_2018.parquet",
-          "size_bytes": 1089467,
-          "rows": 12020,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2037467
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094728_2019.parquet",
-          "size_bytes": 1077783,
-          "rows": 11642,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 1981266
+          "uncompressed_parquet_bytes": 34870
         },
         {
           "path": "nyc_weather/GHCNh_USW00094728_2020.parquet",
@@ -2669,6 +2467,13 @@
           "uncompressed_parquet_bytes": 1798721
         },
         {
+          "path": "nyc_weather/GHCNh_USW00094728_2025_1f903ee86ee2e3e0.parquet",
+          "size_bytes": 1002623,
+          "rows": 11134,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 1810495
+        },
+        {
           "path": "nyc_weather/GHCNh_USW00094728_2026.parquet",
           "size_bytes": 965156,
           "rows": 42042,
@@ -2676,60 +2481,11 @@
           "uncompressed_parquet_bytes": 2163633
         },
         {
-          "path": "nyc_weather/GHCNh_USW00094789_2012.parquet",
-          "size_bytes": 784583,
-          "rows": 6651,
+          "path": "nyc_weather/GHCNh_USW00094728_2026_96953152cf5ba12e.parquet",
+          "size_bytes": 226594,
+          "rows": 260,
           "columns": 332,
-          "uncompressed_parquet_bytes": 1247189
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094789_2013.parquet",
-          "size_bytes": 1339862,
-          "rows": 13086,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2426893
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094789_2014.parquet",
-          "size_bytes": 1348013,
-          "rows": 13002,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2421597
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094789_2015.parquet",
-          "size_bytes": 1291483,
-          "rows": 12983,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2360588
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094789_2016.parquet",
-          "size_bytes": 1262247,
-          "rows": 12695,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2306429
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094789_2017.parquet",
-          "size_bytes": 1313088,
-          "rows": 13001,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2381035
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094789_2018.parquet",
-          "size_bytes": 1370350,
-          "rows": 13333,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2474308
-        },
-        {
-          "path": "nyc_weather/GHCNh_USW00094789_2019.parquet",
-          "size_bytes": 1344474,
-          "rows": 13100,
-          "columns": 332,
-          "uncompressed_parquet_bytes": 2418086
+          "uncompressed_parquet_bytes": 35998
         },
         {
           "path": "nyc_weather/GHCNh_USW00094789_2020.parquet",
@@ -2774,11 +2530,25 @@
           "uncompressed_parquet_bytes": 2243512
         },
         {
+          "path": "nyc_weather/GHCNh_USW00094789_2025_1f903ee86ee2e3e0.parquet",
+          "size_bytes": 1260009,
+          "rows": 12744,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 2268202
+        },
+        {
           "path": "nyc_weather/GHCNh_USW00094789_2026.parquet",
           "size_bytes": 904917,
           "rows": 27382,
           "columns": 332,
           "uncompressed_parquet_bytes": 1801940
+        },
+        {
+          "path": "nyc_weather/GHCNh_USW00094789_2026_96953152cf5ba12e.parquet",
+          "size_bytes": 223289,
+          "rows": 47,
+          "columns": 332,
+          "uncompressed_parquet_bytes": 28468
         }
       ]
     },
@@ -3173,15 +2943,15 @@
     }
   ],
   "totals": {
-    "files": 83,
-    "parquet_files": 83,
+    "files": 50,
+    "parquet_files": 50,
     "tables": 3,
-    "rows": 1036809,
+    "rows": 684432,
     "columns": 422,
-    "size_bytes": 84336772,
-    "uncompressed_parquet_bytes": 148908085,
+    "size_bytes": 53714468,
+    "uncompressed_parquet_bytes": 88026314,
     "dataset": "TOTAL",
-    "size_mb": 84.336772,
-    "uncompressed_parquet_mb": 148.908085
+    "size_mb": 53.714468,
+    "uncompressed_parquet_mb": 88.026314
   }
 }

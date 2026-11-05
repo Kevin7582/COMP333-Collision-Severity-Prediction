@@ -1,13 +1,13 @@
 # Local dataset statistics
 
-Generated (UTC): 2026-10-15T20:23:57.895986+00:00
+Generated (UTC): 2026-11-05T21:02:18.031658+00:00
 
 | Dataset | Files | Parquet files | Logical tables | Rows | Columns | Disk size (MB) | Uncompressed Parquet (MB) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| crashes | 1 | 1 | 1 | 50,000 | 29 | 1.039 | 1.356 |
-| nyc_weather | 81 | 81 | 1 | 951,509 | 332 | 74.118 | 137.207 |
+| crashes | 2 | 2 | 1 | 135,546 | 29 | 4.541 | 6.732 |
+| nyc_weather | 47 | 47 | 1 | 513,586 | 332 | 39.994 | 70.949 |
 | roadways | 1 | 1 | 1 | 35,300 | 61 | 9.180 | 10.345 |
-| TOTAL | 83 | 83 | 3 | 1,036,809 | 422 | 84.337 | 148.908 |
+| TOTAL | 50 | 50 | 3 | 684,432 | 422 | 53.714 | 88.026 |
 
 - **tables**: One logical table per folder containing Parquet files; no persistent SQL tables are counted.
 - **rows**: Sum of stored Parquet rows, including any duplicates or overlapping cache versions.
