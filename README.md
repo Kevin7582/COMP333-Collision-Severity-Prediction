@@ -6,6 +6,7 @@ Phase-one data acquisition, exploration and integration for crash severity resea
 
 ```text
 COMP_333_Project_phase_1.ipynb    Run collection, exploration and integration
+FD_detection.ipynb               Functional dependency checks on the raw caches (Phase 1, part C)
 crashes_severity/
     config.py                   URLs, date ranges, limits and storage defaults
     downloads/
