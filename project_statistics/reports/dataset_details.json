@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-05T21:02:18.031658+00:00",
+  "generated_at_utc": "2026-11-05T21:36:15.091707+00:00",
   "data_root": "C:\\Users\\kevin\\Documents\\University\\COMP 333\\COMP333-Collision-Severity-Prediction\\data\\raw",
   "definitions": {
     "tables": "One logical table per folder containing Parquet files; no persistent SQL tables are counted.",
@@ -10,6 +10,59 @@
     "other_files": "Non-Parquet files contribute only to file counts and size."
   },
   "datasets": [
+    {
+      "dataset": "boroughs",
+      "files": 1,
+      "parquet_files": 1,
+      "tables": 1,
+      "rows": 5,
+      "columns": 5,
+      "size_bytes": 1250310,
+      "size_mb": 1.25031,
+      "uncompressed_parquet_bytes": 1299222,
+      "uncompressed_parquet_mb": 1.299222,
+      "column_details": [
+        {
+          "name": "geometry",
+          "types": [
+            "binary"
+          ]
+        },
+        {
+          "name": "borocode",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "boroname",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "shape_area",
+          "types": [
+            "large_string"
+          ]
+        },
+        {
+          "name": "shape_leng",
+          "types": [
+            "large_string"
+          ]
+        }
+      ],
+      "file_details": [
+        {
+          "path": "boroughs/boroughs_9e287558a4e4cd04.parquet",
+          "size_bytes": 1250310,
+          "rows": 5,
+          "columns": 5,
+          "uncompressed_parquet_bytes": 1299222
+        }
+      ]
+    },
     {
       "dataset": "crashes",
       "files": 2,
@@ -2943,15 +2996,15 @@
     }
   ],
   "totals": {
-    "files": 50,
-    "parquet_files": 50,
-    "tables": 3,
-    "rows": 684432,
-    "columns": 422,
-    "size_bytes": 53714468,
-    "uncompressed_parquet_bytes": 88026314,
+    "files": 51,
+    "parquet_files": 51,
+    "tables": 4,
+    "rows": 684437,
+    "columns": 427,
+    "size_bytes": 54964778,
+    "uncompressed_parquet_bytes": 89325536,
     "dataset": "TOTAL",
-    "size_mb": 53.714468,
-    "uncompressed_parquet_mb": 88.026314
+    "size_mb": 54.964778,
+    "uncompressed_parquet_mb": 89.325536
   }
 }

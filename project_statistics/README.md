@@ -17,6 +17,10 @@ Reports are regenerated in `project_statistics/reports/`:
 - `dataset_details.json`: full column names and types, per-file row counts and
   sizes, exact total sizes in bytes, and counting definitions.
 
+The borough boundaries used for weather station discovery are cached as
+GeoParquet in `data/raw/boroughs/` and appear as their own `boroughs` dataset row.
+Run the station discovery cell once to create this cache if it is missing.
+
 Each dataset folder containing Parquet files counts as **one logical table**.
 For example, the weather station-year files together form one weather table.
 These counts do not imply that SQL tables have been created in a database.

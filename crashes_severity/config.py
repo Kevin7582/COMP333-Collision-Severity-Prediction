@@ -17,6 +17,7 @@ STATIONS_URL = (
  the Bronx, and Staten Island.
 """
 BOROUGHS_URL = "https://data.cityofnewyork.us/resource/gthc-hcne.geojson"
+BOROUGHS_OUTPUT_DIR = Path("data/raw/boroughs")
 WEATHER_BASE_URL = (
     "https://www.ncei.noaa.gov/oa/"
     "global-historical-climatology-network/hourly/access/by-year"

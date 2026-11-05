@@ -49,6 +49,7 @@ date includes the UTC observations needed for late December 31 NYC crashes.
 | Crashes | `data/raw/crashes/` | `crashes` |
 | Weather | `data/raw/nyc_weather/` | `weather` |
 | Roadways | `data/raw/roadways/` | `roads` |
+| Borough boundaries | `data/raw/boroughs/` | Used by station discovery |
 
 Caches are reused on later runs. Crash filenames depend on the URL, dates and
 row limit; roadway filenames depend on the source, bounding box and fields.

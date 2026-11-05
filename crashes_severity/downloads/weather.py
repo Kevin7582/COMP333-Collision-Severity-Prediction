@@ -8,10 +8,12 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 import pandas as pd
+import geopandas as gpd
 import requests
-from shapely.geometry import Point, shape
+from shapely.geometry import Point
 
 from crashes_severity import config
+from crashes_severity.downloads.boroughs import cache_boroughs
 
 
 @dataclass
@@ -31,7 +33,7 @@ def find_borough(longitude, latitude, boroughs):
     return None
 
 
-def discover_nyc_stations(*, session=None):
+def discover_nyc_stations(*, session=None, boroughs_output_dir=config.BOROUGHS_OUTPUT_DIR):
     """Find New York weather stations inside the five borough boundaries."""
     client = session if session is not None else requests
     response = client.get(config.STATIONS_URL, timeout=120)
@@ -50,11 +52,10 @@ def discover_nyc_stations(*, session=None):
         & stations["longitude"].notna()
     ].copy()
 
-    response = client.get(config.BOROUGHS_URL, params={"$limit": 5}, timeout=120)
-    response.raise_for_status()
+    boundaries = gpd.read_parquet(cache_boroughs(boroughs_output_dir, session=client))
     boroughs = [
-        (shape(feature["geometry"]), feature["properties"]["boroname"])
-        for feature in response.json()["features"]
+        (row.geometry, row.boroname)
+        for row in boundaries.itertuples(index=False)
     ]
     stations["borough"] = [
         find_borough(row.longitude, row.latitude, boroughs)

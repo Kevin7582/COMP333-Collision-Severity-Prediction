@@ -66,7 +66,8 @@ class DataWorkflowTests(unittest.TestCase):
                 "properties": {"boroname": "Test borough"},
             }]}),
         ]
-        stations = discover_nyc_stations(session=client)
+        with TemporaryDirectory() as directory:
+            stations = discover_nyc_stations(session=client, boroughs_output_dir=directory)
         self.assertEqual(stations.station_id.tolist(), ["US001"])
         self.assertEqual(stations.borough.tolist(), ["Test borough"])
 
