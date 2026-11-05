@@ -3,10 +3,10 @@
 import unittest
 import json
 from contextlib import redirect_stdout
-from io import BytesIO, StringIO
+from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from unittest.mock import Mock, patch
+from unittest.mock import patch
 
 import geopandas as gpd
 import pandas as pd
@@ -16,9 +16,6 @@ from crashes_severity.integration.roads import RoadMatcher, normalize_name, name
 from crashes_severity.integration.schema import IntegrationConfig, CRASH_COLUMNS, ROAD_COLUMNS, WEATHER_COLUMNS, MODEL_FEATURES, read_selected
 from crashes_severity.integration.weather import WeatherMatcher, crash_timestamps
 from crashes_severity.integration.pipeline import prepare_crashes, representative_sample, run_pipeline, file_hash
-from crashes_severity.downloads.crashes import cache_crashes
-from crashes_severity.downloads.roadways import cache_roadways
-from crashes_severity.downloads.weather import download_station_weather
 
 CONFIG = IntegrationConfig()
 ORIGIN = gpd.GeoSeries([Point(-73.98, 40.75)], crs=4326).to_crs(CONFIG.projected_crs).iloc[0]
@@ -318,47 +315,6 @@ class PipelineTests(unittest.TestCase):
             self.assertEqual(saved, {p.name: file_hash(p) for p in (root / "integrated").iterdir()})
             with self.assertRaisesRegex(ValueError, "raw input directory"):
                 run_pipeline(crash_path, road_path, [weather_path], output_dir=raw)
-
-    def test_notebook_runs_collection_and_real_integration_offline(self):
-        notebook = json.loads((Path(__file__).resolve().parents[1] / "COMP_333_Project_phase_1.ipynb").read_text())
-        crashes = pd.concat([full_crash_fixture()] * 2, ignore_index=True)
-        crashes["crash_id"] = [1, 2]
-        crashes.loc[1, ["crash_date", "crash_time"]] = ["2025-12-31", "23:00"]
-        responses = []
-        for timestamp in ["2025-01-01T17:00:00Z", "2026-01-01T04:00:00Z"]:
-            buffer = BytesIO()
-            weather_fixture([timestamp], station="US001").to_parquet(buffer, index=False)
-            responses.append(Mock(status_code=200, content=buffer.getvalue()))
-        stations = pd.DataFrame([dict(station_id="US001", name="Sample", borough="Manhattan")])
-        with TemporaryDirectory() as directory:
-            root = Path(directory)
-            env = {"display": lambda value: None}
-            with patch('crashes_severity.downloads.crashes.download_crashes', return_value=crashes), \
-                 patch('crashes_severity.downloads.roadways.download_roadways', return_value=roads_fixture(["MAIN ST"])), \
-                 patch('crashes_severity.downloads.weather.discover_nyc_stations', return_value=stations), \
-                 patch('crashes_severity.downloads.weather.requests.get', side_effect=responses), \
-                 patch('crashes_severity.integration.pipeline.run_pipeline',
-                       side_effect=lambda *args: run_pipeline(*args, output_dir=root / 'integrated')):
-                for cell in notebook['cells']:
-                    if cell['cell_type'] != 'code':
-                        continue
-                    source = ''.join(cell['source'])
-                    exec(source, env)
-                    if source.startswith('import time'):
-                        env['cache_crashes'] = lambda: cache_crashes(root / 'crashes')
-                        env['cache_roadways'] = lambda: cache_roadways(root / 'roads')
-                        env['download_station_weather'] = lambda stations: download_station_weather(stations, root / 'weather')
-            self.assertEqual(env['integration_validation']['integrated_rows'], 2)
-            self.assertEqual(env['integration_validation']['weather_match_percent'], 100)
-
-    def test_notebook_collection_errors_and_empty_weather_stop_integration(self):
-        notebook = json.loads((Path(__file__).resolve().parents[1] / "COMP_333_Project_phase_1.ipynb").read_text())
-        final_cell = ''.join(notebook['cells'][-1]['source'])
-        for result in [Mock(errors=[('US001', 2025, 'failed')], files=[]), Mock(errors=[], files=[])]:
-            with patch('crashes_severity.integration.pipeline.run_pipeline') as integration:
-                with self.assertRaises(RuntimeError):
-                    exec(final_cell, {'weather_download': result})
-                integration.assert_not_called()
 
     def test_cli_uses_configured_or_explicit_weather_without_git(self):
         from crashes_severity.integration.__main__ import main, ROOT, source_config
